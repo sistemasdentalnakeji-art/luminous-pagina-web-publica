@@ -1,0 +1,64 @@
+/* Figura de servicios. Los colores de marca vienen de tokens.css; la paleta de la ilustración de abajo (diente, metal, encía, alambre) son los tonos del kit Anatomy para este dibujo. */
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.brk-card{
+  --anatomy-paper:#102349;--anatomy-face:#17305a;--anatomy-top:#1d3a69;
+  --anatomy-shade-0:#0c1a36;--anatomy-shade-1:#0f2142;--anatomy-shade-2:#13284d;--anatomy-shade-3:#182f58;
+  --anatomy-lit-top:var(--color-medic-soft);--anatomy-lit-shade:#2a9fb0;
+  --anatomy-hi:#a9cfe9;--anatomy-mid:#58789f;--anatomy-lo:#2f4a76;--anatomy-faint:#1d3359;--anatomy-lit:var(--color-medic);
+  --anatomy-weight:1;--anatomy-halo:#02060f;--anatomy-halo-opacity:.85;--anatomy-dot:#cfe3f3;
+}
+.brk-card .tooth{--anatomy-paper:#e6e0d1;--anatomy-top:#faf6ea;--anatomy-shade-0:#aaa593;--anatomy-shade-1:#c1bca9;--anatomy-shade-2:#d6d0be;--anatomy-shade-3:#e9e3d3;--anatomy-mid:#6f6a5a;--anatomy-lo:#9c9683}
+.brk-card .metal{--anatomy-paper:#a9b9cd;--anatomy-top:#eaf2fb;--anatomy-shade-0:#5f7189;--anatomy-shade-1:#7587a0;--anatomy-shade-2:#93a6bd;--anatomy-shade-3:#b9c8da;--anatomy-mid:#2b3b54;--anatomy-lo:#46587a;--anatomy-hi:#1b2a42}
+.brk-card .gum{--anatomy-paper:#7a4a66;--anatomy-top:#a06a89;--anatomy-shade-0:#5a3449;--anatomy-shade-1:#6b3f58;--anatomy-shade-2:#7e4d6a;--anatomy-shade-3:#915c7c;--anatomy-mid:#b88aa5;--anatomy-lo:#4c2b3f}
+.brk-card .socket{--anatomy-paper:#3a2233;--anatomy-top:#4a2c41;--anatomy-shade-0:#2a1925;--anatomy-shade-1:#2f1c2a;--anatomy-shade-2:#35202e;--anatomy-shade-3:#3a2233;--anatomy-lo:#4c2b3f;--anatomy-mid:#6a4059}
+.brk-card .tie{--anatomy-paper:var(--color-sky);--anatomy-top:#b6e0f6;--anatomy-shade-0:#3f84ad;--anatomy-shade-1:#549fc8;--anatomy-shade-2:#6ab4dd;--anatomy-shade-3:#8ed0f2;--anatomy-mid:#245a80}
+.brk-card .wire-d{fill:none;stroke:#1e3350;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.brk-card .wire-l{fill:none;stroke:#dbe8f6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+.brk-shadow{fill:rgba(0,6,20,.42);filter:blur(9px)}
+
+
+/* Distribución */
+.brk-card{position:relative;color:var(--color-text);font-family:var(--font-sans)}
+.brk-bob{position:absolute;inset:0;animation:brk-bob 7s ease-in-out infinite;animation-play-state:paused}
+.result-fig[data-live] .brk-bob{animation-play-state:running} /* el bucle suave solo corre mientras la figura está en pantalla */
+.result-fig[data-paused] .brk-bob{animation-play-state:paused}
+.result-fig{display:block;width:100%}
+.result-wrap{position:relative;width:100%}
+.result-pause{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(10,21,41,.45);cursor:pointer}
+.result-pause:hover{border-color:var(--color-sky)}
+.result-pause:focus-visible{outline:3px solid var(--color-medic);outline-offset:3px}
+.result-pause svg{width:18px;height:18px;fill:#fff}
+@keyframes brk-bob{50%{transform:translateY(var(--bob))}}
+@media (prefers-reduced-motion:reduce){.brk-bob{animation:none}}

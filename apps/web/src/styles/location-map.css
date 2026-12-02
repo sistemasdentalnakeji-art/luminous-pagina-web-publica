@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Tarjeta de ubicación que se expande, copiada tal cual de Dental Nakeji (styles/components/location-map.css); solo los colores y las fuentes son de este sitio.
+   Azul marino (--color-ink a --color-night) con líneas celestes. */
+
+.loc {
+  --loc-w: min(260px, 100% - 64px); /* ficha cerrada: cuadrada (los % se resuelven contra el recuadro donde se usan) */
+  --loc-h: min(260px, 100% - 64px);
+  --loc-radius: 50%; /* cerrada es un círculo; al crecer, el 50% se vuelve óvalo y termina en 24px */
+  --loc-open: 0.95s;
+  --loc-curve: cubic-bezier(0.65, 0, 0.35, 1); /* la misma curva suave al abrir y al cerrar (antes la apertura era casi un salto en el primer instante) */
+  --loc-turn: 0.5s; /* al abrir, la moneda primero gira hasta quedar de frente */
+  --loc-line: 123, 195, 235; /* celeste de la marca (--color-brand-light) en RGB */
+  --loc-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* definida aquí: el archivo de Nakeji la usa sin definirla */
+  --loc-pin: #ea4335; /* rojo del pin de ubicación */
+  --loc-pin-dot: #8f1d14;
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+}
+
+.loc__card {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, var(--color-ink) 0%, var(--color-night) 100%);
+  color: #fff;
+  clip-path: inset(
+    max(0px, (100% - var(--loc-h)) / 2) max(0px, (100% - var(--loc-w)) / 2) round var(--loc-radius)
+  );
+  opacity: 0; /* cerrada: solo se ve la moneda; el mapa no se asoma alrededor */
+  pointer-events: none;
+  /* Cierre: la ventana se encoge (óvalo y luego círculo del tamaño de la moneda, que ya está debajo, de frente y quieta) y solo cuando
+     llega al círculo se funde dejando ver la moneda. La moneda nunca cambia de opacidad: así no se aplana ni "salta" su volumen. */
+  transition:
+    clip-path var(--loc-open) var(--loc-curve),
+    opacity 0.25s ease 0.8s;
+}
+
+/* Abierta: la moneda ya giró hasta quedar de frente (--loc-turn); entonces este disco se funde encima de ella y crece hasta la ventana. */
+.loc[data-expanded] .loc__card {
+  clip-path: inset(0 round 24px);
+  opacity: 1;
+  transition:
+    clip-path var(--loc-open) var(--loc-curve) var(--loc-turn),
+    opacity 0.2s ease var(--loc-turn);
+}
+
+/* Vaivén automático de lado a lado: un ciclo de ~2 s, el mismo tiempo que tarda en abrirse sola. */
+
+/* ---------- Plano (aparece al expandir): ilustración propia de las calles de alrededor, ver data/locationMap.ts ---------- */
+.loc__map {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms var(--ease); /* al cerrar se va rápido: la ventana que se encoge no enseña el plano a medias */
+  pointer-events: none;
+}
+
+.loc[data-expanded] .loc__map {
+  opacity: 1;
+  transition: opacity 450ms var(--ease) calc(var(--loc-turn) + 0.1s); /* aparece cuando el disco ya se está abriendo, no antes */
+}
+
+.loc__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loc__park {
+  fill: rgba(var(--loc-line), 0.12);
+}
+
+/* Calles: se trazan una a una (stroke-dashoffset con pathLength=1). El grosor escala junto con el plano. */
+.loc__road {
+  fill: none;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  stroke-linecap: butt; /* las puntas redondas acumulaban su translucidez donde se juntan dos vías (este mapa tiene 73 calles) */
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 0.25s var(--ease);
+}
+
+.loc__road--arterial {
+  stroke: rgba(var(--loc-line), 0.4);
+}
+
+.loc__road--primary {
+  stroke: rgba(var(--loc-line), 0.3);
+}
+
+.loc__road--minor {
+  stroke: rgba(var(--loc-line), 0.22);
+}
+
+.loc[data-expanded] .loc__road {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s var(--ease) calc(var(--loc-turn) + 0.2s + var(--i, 0) * 0.05s);
+}
+
+/* Nombres de las calles: aparecen cuando las calles ya están trazadas. */
+.loc__label {
+  fill: rgba(255, 255, 255, 0.66);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+.loc[data-expanded] .loc__label {
+  opacity: 1;
+  transition: opacity 0.5s var(--ease) calc(var(--loc-turn) + 0.6s);
+}
+
+/* Pin de la clínica (protagonista): cae con rebote, lleva un halo celeste y un anillo que se expande en su base. */
+.loc__pin {
+  color: var(--loc-pin);
+  filter: drop-shadow(0 0 12px rgba(234, 67, 53, 0.55));
+  opacity: 0;
+  scale: 0;
+  translate: 0 -40px;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    opacity 150ms var(--ease),
+    scale 150ms var(--ease);
+}
+
+.loc[data-expanded] .loc__pin {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition:
+    translate 0.6s var(--loc-spring) calc(var(--loc-turn) + 0.45s),
+    scale 0.6s var(--loc-spring) calc(var(--loc-turn) + 0.45s),
+    opacity 250ms var(--ease) calc(var(--loc-turn) + 0.45s);
+}
+
+.loc__pin-label {
+  fill: #fff;
+  font-family: var(--font-serif);
+  text-anchor: end;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  paint-order: stroke;
+  stroke: var(--color-night);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+
+.loc[data-expanded] .loc__pin-label {
+  opacity: 1;
+  transition: opacity 450ms var(--ease) calc(var(--loc-turn) + 0.8s);
+}
+
+.loc__halo {
+  fill: none;
+  stroke: var(--loc-pin);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.loc[data-expanded] .loc__halo {
+  animation: loc-halo 2.4s var(--ease) calc(var(--loc-turn) + 0.9s) infinite;
+}
+
+@keyframes loc-halo {
+  from {
+    opacity: 0.8;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
+
+/* ---------- Ficha cerrada: moneda en 3D (LocationMap.tsx mueve el transform) ---------- */
+.loc__coin {
+  position: absolute;
+  inset: 0;
+  width: var(--loc-w);
+  height: var(--loc-h);
+  margin: auto;
+  transform-style: preserve-3d;
+  will-change: transform; /* LocationMap.tsx le pone rotateY en cada cuadro */
+  pointer-events: none;
+}
+
+/* Abierta: gira hasta quedar de frente y se oculta (sin animar la opacidad) cuando el disco de la tarjeta ya la tapa por completo.
+   Al cerrar vuelve a estar visible al instante, debajo de la ventana, que se encoge sobre ella. */
+.loc[data-expanded] .loc__coin {
+  visibility: hidden;
+  transition:
+    transform var(--loc-turn) ease-in-out,
+    visibility 0s calc(var(--loc-turn) + 0.25s);
+}
+
+.loc__coin > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Canto: discos apilados en profundidad, con los mismos 8 bloques del borde y uno dorado en el medio. */
+.loc__edge {
+  background: repeating-conic-gradient(from -8.5deg, #f4f1ea 0 17deg, #2f63ad 17deg 45deg);
+  transform: translateZ(var(--z));
+}
+
+.loc__edge--gold {
+  background: #e0b65c;
+}
+
+.loc__side {
+  backface-visibility: hidden;
+  overflow: hidden; /* el brillo se recorta a la forma de la moneda */
+}
+
+/* Brillo de la moneda: una franja clara que recorre la cara (solo transform), recortada al círculo; no hay resplandor fuera de la ficha. */
+.loc__side::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent 0, rgb(255 255 255 / 0.22) 50%, transparent 100%);
+  transform: translateX(-120%);
+  animation: loc-sheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.loc__side--back::after {
+  animation-delay: 2.75s;
+}
+
+@keyframes loc-sheen {
+  0%, 55% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc__side::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+html[data-motion-paused] .loc__side::after {
+  animation: none;
+  opacity: 0;
+}
+
+.loc__side--front {
+  transform: translateZ(7px);
+}
+
+.loc__side--back {
+  transform: translateZ(-7px) rotateY(180deg);
+}
+
+.loc__chip {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loc__chip text {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  fill: #f3d79a;
+}
+
+/* ---------- Botón que alterna y botón de cierre ---------- */
+.loc__toggle {
+  position: absolute;
+  inset: 0;
+  width: var(--loc-w);
+  height: var(--loc-h);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--loc-radius);
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y; /* el scroll vertical del dedo sigue funcionando; solo el arrastre horizontal gira la moneda */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.loc__toggle[data-drag] {
+  cursor: grabbing;
+}
+
+.loc[data-expanded] .loc__toggle {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  cursor: zoom-out;
+  touch-action: auto;
+}
+
+.loc__toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+  box-shadow: none;
+}
+
+/* Cierre decorativo (el botón entero lo hace): aparece al expandir. */
+.loc__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 150ms var(--ease),
+    scale 150ms var(--ease);
+  pointer-events: none;
+}
+
+.loc[data-expanded] .loc__close {
+  opacity: 1;
+  scale: 1;
+  transition-delay: calc(var(--loc-turn) + 1s);
+}
+
+/* Pista debajo de la tarjeta: con el cursor encima (o siempre en pantallas táctiles). */
+.loc__credit {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+  pointer-events: none;
+}
+
+.loc[data-expanded] .loc__credit {
+  opacity: 1;
+  transition-delay: calc(var(--loc-turn) + 0.9s);
+}
+
+.loc__hint {
+  position: absolute;
+  top: calc(50% + var(--loc-h) / 2 + 14px);
+  left: 50%;
+  color: var(--color-text2);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 4px;
+  transition:
+    opacity 250ms var(--ease),
+    translate 250ms var(--ease);
+  pointer-events: none;
+}
+
+.loc:not([data-expanded]) .loc__hint {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0.9s; /* al cerrar, vuelve cuando la ventana ya es un disco (no se ve sobre ella) */
+}
+
+.loc[data-expanded] .loc__hint {
+  opacity: 0;
+}

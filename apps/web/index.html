@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Fonts are self-hosted (src/styles/fonts.css); the three used on the first screen start downloading right away -->
+    <link rel="preload" href="/src/styles/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/styles/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/styles/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0a1529" />
+    <title>Luminous Dental · Dentist in Las Vegas, NV</title>
+    <meta name="description" content="General, cosmetic and orthodontic dentistry in Las Vegas, NV. Luminous Dental, 1212 S Maryland Pkwy." />
+    <!-- Open Graph / Twitter: valores del inicio en inglés; %SITE_URL% sale de src/config/site.ts (POR CONFIRMAR el dominio) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luminous Dental" />
+    <meta property="og:title" content="Luminous Dental · Dentist in Las Vegas, NV" />
+    <meta property="og:description" content="General, cosmetic and orthodontic dentistry in Las Vegas, NV. Luminous Dental, 1212 S Maryland Pkwy." />
+    <meta property="og:url" content="%SITE_URL%/en" />
+    <meta property="og:image" content="%SITE_URL%/logo.webp" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Luminous Dental · Dentist in Las Vegas, NV" />
+    <meta name="twitter:description" content="General, cosmetic and orthodontic dentistry in Las Vegas, NV. Luminous Dental, 1212 S Maryland Pkwy." />
+    <meta name="twitter:image" content="%SITE_URL%/logo.webp" />
+    <!-- Datos de src/content/clinic.ts; sin horario ni calificación (POR CONFIRMAR) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Dentist",
+            "@id": "%SITE_URL%/#dentist",
+            "name": "Luminous Dental",
+            "url": "%SITE_URL%/en",
+            "image": "%SITE_URL%/logo.webp",
+            "telephone": "+17028058688",
+            "email": "info@luminousdentallv.com",
+            "address": { "@type": "PostalAddress", "streetAddress": "1212 S Maryland Pkwy", "addressLocality": "Las Vegas", "addressRegion": "NV", "addressCountry": "US" },
+            "sameAs": ["https://www.facebook.com/profile.php?id=61554688456073", "https://www.instagram.com/luminousdentalvegas"]
+          },
+          { "@type": "WebSite", "@id": "%SITE_URL%/#website", "name": "Luminous Dental", "url": "%SITE_URL%/en", "inLanguage": ["en", "es-MX"] }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

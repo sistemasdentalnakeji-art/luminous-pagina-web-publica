@@ -1,0 +1,9 @@
+node_modules
+dist
+.env*
+
+# Capturas de revisión (QA), no van al repositorio
+qa-capturas/
+
+# Documentos, capturas y reportes: viven en Escritorio\Departamentos\LD\IT\Paginas Web\Docs (docs es un enlace a esa carpeta)
+/docs

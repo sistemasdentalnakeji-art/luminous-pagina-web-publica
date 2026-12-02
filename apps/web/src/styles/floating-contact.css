@@ -1,0 +1,47 @@
+/* Botones flotantes (components/FloatingContact.tsx): pausa, orbe con progreso de lectura, abajo a la derecha. */
+.float-contact{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:25;display:grid;justify-items:end;gap:14px;pointer-events:none}
+.float-contact>*{pointer-events:auto}
+
+/* Fichas de casino ESTÁTICAS (misma familia que la ficha del mapa, location-map.css): canto de 8 bloques porcelana/azul, filete dorado,
+   cara con anillo interior punteado y relieve sutil. Nada gira ni se mueve solo; el hover solo eleva y da brillo. */
+.fcoin{display:block;position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from -8.5deg,#f4f1ea 0 17deg,#2f63ad 17deg 45deg);
+  box-shadow:0 0 0 1.5px #e0b65c,0 0 0 2.5px rgba(0,8,24,.55),inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,8,24,.4)}
+.fcoin__face{position:absolute;inset:4.5px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1.5px solid #e0b65c;
+  box-shadow:inset 0 0 0 1.5px #0b1a33,inset 0 0 0 2.5px rgba(243,215,154,.55),inset 0 -4px 6px -2px rgba(0,8,24,.5),0 1px 2px rgba(0,8,24,.6)}
+.fcoin__face::before{content:"";position:absolute;inset:2.5px;border-radius:50%;border:1px dashed rgba(243,215,154,.5);pointer-events:none}
+.fcoin__face::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(255,255,255,0) 72%,rgba(255,255,255,.1));pointer-events:none}
+.fcoin__face{background:radial-gradient(circle at 50% 38%,#18305a,#070f1e 72%)}
+.fcoin svg{position:relative;z-index:1;display:block;filter:drop-shadow(0 1px 1.5px rgba(0,8,24,.55))}
+.float-contact__pause[data-paused]{color:var(--color-gold)}
+.float-contact__pause[data-paused] .fcoin__face{color:var(--color-gold)}
+
+/* Tamaños visibles chicos; el área de toque llega a ≥ 44 px con el ::before invisible (inset -7px). */
+.float-contact__pause::before,.float-contact__top::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+/* Pausa: ficha de 32 px, centrada sobre las otras (38 px). */
+.float-contact__pause{position:relative;display:block;width:32px;height:32px;margin:0 3px 0 0;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 8px 18px -8px rgba(0,8,24,.75);cursor:pointer;transition:translate .2s var(--ease),filter .2s}
+.float-contact__pause:hover,.float-contact__pause:focus-visible{translate:0 -2px;filter:brightness(1.12) drop-shadow(0 0 6px rgba(224,182,92,.55))}
+
+/* Ficha con la estrella del logo; el aro de progreso (azul→oro) rodea la ficha por fuera (la ficha lo tapaba cuando iba pegado: su canto y filete llegan a 21.5 px del centro). */
+.float-contact__top{position:relative;display:block;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 10px 24px -10px rgba(0,8,24,.8);cursor:pointer;transition:translate .2s var(--ease),filter .2s}
+.float-contact__top:hover,.float-contact__top:focus-visible{translate:0 -2px;filter:brightness(1.12) drop-shadow(0 0 6px rgba(224,182,92,.55))}
+.float-contact__ring{overflow:visible;position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);rotate:-90deg;pointer-events:none}
+.float-contact__track{fill:none;stroke:rgba(224,182,92,.22);stroke-width:3.5}
+.float-contact__fill{fill:none;stroke:url(#float-progress);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(224,182,92,.75));transition:stroke-dashoffset .12s linear}
+
+.float-contact button:focus-visible,.float-contact a:focus-visible{outline:2px solid var(--color-medic);outline-offset:5px;border-radius:50%}
+
+@media (max-width:599px){
+  .float-contact{right:4px}
+  .float-contact__top{width:34px;height:34px}
+  .float-contact__pause{width:30px;height:30px;margin-right:2px}
+}
+/* Nunca se esconden. Con la barra fija de celular visible suben por encima de ella. */
+@media (max-width:767px){
+  html[data-actionbar=on] .float-contact{bottom:calc(65px + 12px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  .float-contact__fill,.float-contact__top,.float-contact__pause{transition:none}
+}
+html[data-motion-paused] .float-contact__fill{transition:none}
+
