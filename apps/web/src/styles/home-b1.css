@@ -87,7 +87,7 @@ html[data-motion-paused] .bv__star{animation:none}
 .ins,.agrh-sec{padding-block:clamp(56px,7vw,104px) 0}
 
 /* Con «Pausar animaciones» las entradas que parten de opacity:0 quedan visibles y quietas (la pausa las congelaba invisibles) */
-html[data-motion-paused] .hx-copy>:not(h1),html[data-motion-paused] .google-brand__letter{animation:none;opacity:1}
+html[data-motion-paused] .hx-copy>:not(h1),html[data-motion-paused] .google-brand__letter,html[data-motion-paused] .google-brand__letter>span{animation:none;opacity:1}
 html[data-motion-paused] .mac-window__scene,html[data-motion-paused] .mac-window__brand,html[data-motion-paused] .mac-window__stars-fill,html[data-motion-paused] .mac-window__btn{animation:none}
 html[data-motion-paused] .mac-window__scene,html[data-motion-paused] .mac-window__brand{opacity:1;grid-area:auto}
 html[data-motion-paused] .mac-window__brand{order:-1;width:clamp(110px,18vw,150px);margin-bottom:8px}

@@ -68,8 +68,9 @@ export default function App() {
     if (redirect) return
     document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en'
     if (!blog) document.title = route?.title ?? notFoundTitle[lang]
-    document.querySelector('meta[name="description"]')?.setAttribute('content', route?.description ?? home[lang].seo.description)
+    if (!blog) document.querySelector('meta[name="description"]')?.setAttribute('content', route?.description ?? home[lang].seo.description) // las del blog las pone BlogRoute
     document.head.querySelectorAll('link[data-hreflang]').forEach((el) => el.remove())
+    if (found) document.querySelector('meta[name="robots"]')?.remove() // el noindex es solo de 404.html; si desde ahí se navega a una página válida, se quita
     if (!found) return
     const [enPath, esPath] = lang === 'en' ? [path, counterpart(path)] : [counterpart(path), path]
     // SITE_URL (no location.origin) para que canonical y hreflang apunten al dominio real también en vistas previas.

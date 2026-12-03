@@ -2,7 +2,6 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ')
-const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 interface MarqueeProps {
   label: string
@@ -41,37 +40,54 @@ export function Marquee({ label, items, direction, secondsPerCard = 11, classNam
     let visible = false
     let last = 0
     let raf = 0
-    let speed = 0 // px/s; se mide al volver a la vista y al cambiar el tamaño, no en cada cuadro
+    let at = NaN // última posición de scrollLeft conocida (la que escribimos o la que dejó el usuario)
+    const dpr = window.devicePixelRatio || 1
+    const rm = matchMedia('(prefers-reduced-motion: reduce)')
+    let reduced = rm.matches
+    const onReduced = (e: MediaQueryListEvent) => { reduced = e.matches }
+    rm.addEventListener('change', onReduced)
+    // r30: nada de leer layout (scrollLeft, scrollWidth, matchMedia) en cada cuadro: con animaciones de transform corriendo, cada lectura obliga a recalcular estilos (60 veces por
+    // segundo por fila) y en una tablet era el costo que quedaba de la fila de reseñas. Los tamaños se miden al volver a la vista y al cambiar el tamaño; el scrollLeft del usuario se lee en el evento scroll.
+    let speed = 0 // px/s
+    let half = 0 // media pista
+    let client = 0
     const measure = () => {
       const gap = parseFloat(getComputedStyle(el).getPropertyValue('--marquee-gap')) || 0
       speed = ((first.offsetWidth + gap) / secondsPerCard) * (mobile.matches ? 2 : 1)
+      half = el.scrollWidth / 2
+      client = el.clientWidth
     }
-    const half = () => el.scrollWidth / 2
     // Rango [low, low + half): al salir por un lado se salta media pista, que se ve igual.
-    const low = () => Math.max(0, (half() - el.clientWidth) / 2)
-    const wrap = () => {
-      const h = half()
-      if (h <= el.clientWidth) return
+    const low = () => Math.max(0, (half - client) / 2)
+    const fix = (v: number) => {
+      if (half <= client) return v
       const lo = low()
-      let v = el.scrollLeft
-      if (v < lo) v += h
-      else if (v >= lo + h) v -= h
-      else return
-      el.scrollLeft = pos = v
+      return v < lo ? v + half : v >= lo + half ? v - half : v
     }
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick)
       const dt = Math.min(now - last, 64) / 1000
       last = now
-      if (Math.abs(el.scrollLeft - pos) > 2) {
-        // Lo movió el usuario (dedo, rueda, teclado): se respeta y se espera antes de seguir.
-        pos = el.scrollLeft
-        holdUntil = now + RESUME_MS
-      }
-      if (hold || now < holdUntil || motionOff() || pausedRef.current) return
+      if (hold || now < holdUntil || reduced || pausedRef.current) return
       pos += (direction === 'ltr' ? -speed : speed) * dt
-      el.scrollLeft = pos
-      wrap()
+      // A ~14-28 px/s el desplazamiento cambia de píxel físico cada 20-70 ms: solo se escribe scrollLeft cuando cambia (antes, 60 veces por segundo en cada fila). El navegador redondea al píxel físico, así que se ve igual.
+      let step = Math.round(pos * dpr) / dpr
+      if (step === at) return
+      const w = fix(step)
+      pos += w - step
+      step = w
+      at = step
+      el.scrollLeft = step
+    }
+    // Lo movió el usuario (dedo, rueda, teclado): se respeta y se espera antes de seguir; y se salta media pista al salir por un lado.
+    const onScroll = () => {
+      const v = el.scrollLeft
+      if (Math.abs(v - at) > 2) {
+        pos = at = v
+        holdUntil = performance.now() + RESUME_MS
+      }
+      const w = fix(v)
+      if (w !== v) el.scrollLeft = pos = at = w
     }
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -79,13 +95,14 @@ export function Marquee({ label, items, direction, secondsPerCard = 11, classNam
       if (!visible) return
       measure()
       last = performance.now()
-      pos = el.scrollLeft
+      pos = at = el.scrollLeft
       raf = requestAnimationFrame(tick)
     })
     io.observe(el)
     const ro = new ResizeObserver(measure)
     ro.observe(el)
-    el.scrollLeft = pos = low()
+    measure()
+    el.scrollLeft = pos = at = low()
     const press = () => { hold++ }
     const release = () => {
       hold = Math.max(0, hold - 1)
@@ -93,7 +110,6 @@ export function Marquee({ label, items, direction, secondsPerCard = 11, classNam
     }
     const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') press() }
     const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') release() }
-    const onScroll = wrap
     el.addEventListener('touchstart', press, { passive: true })
     el.addEventListener('touchend', release)
     el.addEventListener('touchcancel', release)
@@ -114,6 +130,7 @@ export function Marquee({ label, items, direction, secondsPerCard = 11, classNam
       el.removeEventListener('focusin', press)
       el.removeEventListener('focusout', release)
       el.removeEventListener('scroll', onScroll)
+      rm.removeEventListener('change', onReduced)
     }
   }, [direction, secondsPerCard])
 

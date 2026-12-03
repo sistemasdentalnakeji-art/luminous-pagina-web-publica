@@ -27,7 +27,7 @@ function GoogleBrand() {
   }, [])
   return (
     <span ref={ref} className={`google-brand${play ? ' google-brand--play' : ''}`} aria-hidden="true">
-      {LETTERS.map((l, i) => <span key={i} className="google-brand__letter" style={{ '--i': i, '--gc': COLORS[i] } as CSSProperties}>{l}</span>)}
+      {LETTERS.map((l, i) => <span key={i} className="google-brand__letter" style={{ '--i': i, '--gc': COLORS[i] } as CSSProperties}><span>{l}</span></span>)}
     </span>
   )
 }
@@ -55,6 +55,7 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
     <article className="review-card" style={{ '--i': index } as CSSProperties}>
       <div className="review-card__top"><GoogleG size={22} /></div>
       <div className="review-card__author">
+        <span className="review-card__sweep" aria-hidden="true"><i /></span>
         {review.photoUrl ? (
           <img className="review-card__avatar" src={review.photoUrl} width={48} height={48} alt="" loading="lazy" referrerPolicy="no-referrer" />
         ) : (

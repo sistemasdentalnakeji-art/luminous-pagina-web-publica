@@ -490,8 +490,7 @@ function dynDefs() {
   const s = SCOPE;
   return `<defs><linearGradient id="${s}-ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9def5" stop-opacity=".18"/><stop offset=".2" stop-color="#b9def5" stop-opacity="0"/><stop offset=".58" stop-color="#2a1a14" stop-opacity="0"/><stop offset="1" stop-color="#2a1a14" stop-opacity=".36"/></linearGradient>`
     + `<radialGradient id="${s}-gl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`
-    + `<radialGradient id="${s}-dm" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3b2e1c" stop-opacity=".5"/></radialGradient>`
-    + `<radialGradient id="${s}-cu"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`
+    + `<radialGradient id="${s}-fo"><stop offset="0" stop-color="#6b5f45" stop-opacity=".5"/><stop offset=".7" stop-color="#6b5f45" stop-opacity=".16"/><stop offset="1" stop-color="#6b5f45" stop-opacity="0"/></radialGradient><radialGradient id="${s}-cu"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`
     + [...GR.values()].map(({ id, pal }) => cylGradient(id, palRamp(pal))).join("") + `</defs>`;
 }
 // Une anillos con el mismo número de puntos en un sólido liso: cada faceta toma el tono de la luz que le toca; el último anillo es la tapa.
@@ -560,7 +559,7 @@ const mixPal = (A, B, x) => A.map((c, i) => { const p = hex(c), q = hex(B[i]); r
 // Corona: cinco anillos de la base (cuello) al borde (la planta se estrecha hacia lingual arriba, como un diente real); [z relativo, ancho, borde lingual, borde labial, radio], los bordes en fracción de la profundidad
 const PROF_ANT = [[0, 0.74, -0.36, 0.4, 0.9], [0.22, 0.9, -0.46, 0.5, 1], [0.55, 1, -0.5, 0.5, 1], [0.85, 1, -0.38, 0.47, 0.8], [1, 0.99, -0.05, 0.42, 0.6]]; // pala: más ancha hacia el borde, que es recto
 const PROF_CAN = [[0, 0.74, -0.36, 0.4, 0.9], [0.22, 0.9, -0.46, 0.5, 1], [0.55, 1, -0.5, 0.5, 1], [0.82, 0.78, -0.4, 0.44, 1], [1, 0.26, -0.12, 0.26, 1]]; // cúspide en punta
-const PROF_POST = [[0, 0.8, -0.4, 0.4, 0.9], [0.22, 0.96, -0.5, 0.5, 1], [0.55, 1, -0.5, 0.5, 1], [0.88, 0.94, -0.48, 0.48, 1], [1, 0.88, -0.44, 0.44, 1]];
+const PROF_POST = [[0, 0.8, -0.4, 0.4, 1.1], [0.22, 0.98, -0.5, 0.5, 1.6], [0.55, 1, -0.5, 0.5, 1.8], [0.85, 0.9, -0.46, 0.46, 2.1], [1, 0.72, -0.37, 0.37, 2.6]]; // barril: se estrecha hacia arriba, esquinas casi elipse
 const profileOf = (k) => (k.name === "canine" ? PROF_CAN : k.groove ? PROF_POST : PROF_ANT);
 function crownDims(tooth, o) {
   const k = tooth.kind, trim = o.trim || 0, g = o.grow || 0, sc = o.s || 1;
@@ -592,11 +591,13 @@ function toothSvg(tooth, pose, o = {}) {
   if (dim > 0.01) out.push(`<path d="${sil}" fill="#1b1224" fill-opacity="${dim.toFixed(2)}"/>`);
   out.push(`<path d="${sil}" fill="url(#${SCOPE}-ao)"/>`);
   out.push(poly(topPts, `fill="${k.groove ? mixHexC(pal[1], pal[2], 0.3) : pal[1]}" stroke="#fff" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"`));
-  // cúspides: premolar con 2, molar con 4; son cúpulas con su propia luz sobre una cara oclusal algo más oscura, así los surcos salen de los huecos entre ellas
-  const z = top[0] + 0.05, edge = mixHexC(pal[2], "#3b3224", 0.4);
-  const dome = (cx, cy, rx, ry) => { const pts = ellPts(pose, cx * d.tw, cy * d.td, rx * d.tw, ry * d.td, z + 1.1, 12); return poly(pts, `fill="${mixHexC(pal[1], pal[4], 0.45)}"`) + poly(pts, `fill="url(#${SCOPE}-dm)" stroke="${edge}" stroke-opacity=".35" stroke-width=".6"`); };
-  if (k.name === "premolar 1" || k.name === "premolar 2") out.push(dome(0, 0.18, 0.37, 0.2), dome(0, -0.2, 0.32, 0.17));
-  else if (k.name === "molar") out.push(dome(-0.23, -0.19, 0.23, 0.2), dome(0.24, -0.21, 0.21, 0.19), dome(-0.22, 0.2, 0.22, 0.2), dome(0.2, 0.22, 0.2, 0.18));
+  // cara de morder: un cuenco suave (sombra en el centro) con 2 lóbulos de luz en el premolar y 4 en el molar, sin contornos
+  if (k.groove) {
+    const mol = k.name === "molar", tf = profileOf(k)[4][1], zz = top[0] + 0.65;
+    const lob = (cx, cy, rx, ry, g = 1) => ellPts(pose, cx * tf * d.tw, cy * d.td, rx * g * tf * d.tw, ry * g * d.td, zz, 14);
+    out.push(poly(lob(0, 0, 0.5, 0.38), `fill="url(#${SCOPE}-fo)"`));
+    (mol ? [[-0.23, -0.19, 0.24, 0.21], [0.24, -0.21, 0.22, 0.2], [-0.22, 0.2, 0.23, 0.21], [0.2, 0.22, 0.21, 0.19]] : [[0, 0.18, 0.38, 0.21], [0, -0.2, 0.34, 0.18]]).forEach((c) => out.push(poly(lob(...c, 0.9), `fill="url(#${SCOPE}-cu)" fill-opacity=".5"`)));
+  }
   // brillo de esmalte: una veta vertical suave en el lado de la luz
   const gl = o.gloss === undefined ? 1 : o.gloss, h = by1 - topY;
   if (h > 4 && gl > 0.02) { const cx = bx0 + (bx1 - bx0) * 0.3, cy = topY + h * 0.42; out.push(`<ellipse cx="${tenth(cx)}" cy="${tenth(cy)}" rx="${tenth((bx1 - bx0) * 0.085)}" ry="${tenth(h * 0.3)}" fill="url(#${SCOPE}-gl)" opacity="${(0.9 * gl).toFixed(2)}" transform="rotate(-8 ${tenth(cx)} ${tenth(cy)})"/>`); }

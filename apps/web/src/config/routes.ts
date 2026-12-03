@@ -81,7 +81,7 @@ const describe = (key: RouteKey, lang: Lang): string | undefined => {
   if (key.startsWith('service:')) {
     const s = servicesOf(lang).find((x) => x.id === key.slice('service:'.length))
     const lead = lang === 'en' ? `${s?.name} in Las Vegas at ${name}.` : `${s?.name} en ${name}, Las Vegas.`
-    return s && `${lead}${s.subtitle ? ` ${s.subtitle}` : ''}`
+    return s && `${lead}${s.subtitle ? ` ${s.subtitle}` : lang === 'en' ? ' Call us or book online to ask about this service.' : ' Llámanos o reserva en línea para preguntar por este servicio.'}`
   }
   if (key.startsWith('financing:')) {
     const f = financers.find((x) => x.slug === key.slice('financing:'.length))
@@ -135,6 +135,23 @@ const blogSlugs: Record<string, string> = {
   'professional-dental-cleaning': 'limpieza-dental-profesional',
   'extractions-and-wisdom-teeth': 'extracciones-y-muelas-del-juicio',
 }
+
+// Google corta los títulos a unos 60 caracteres: sin la marca si no cabe, y si ni así cabe, se corta en una palabra.
+const fitTitle = (text: string, brand: string) => {
+  const full = `${text} | ${brand}`
+  if (full.length <= 60) return full
+  return text.length <= 60 ? text : `${text.slice(0, 59).replace(/\s+\S*$/, '')}…`
+}
+
+/** Título de una página del blog; lo usan BlogRoute (al navegar) y el build (HTML por ruta), para que digan lo mismo. */
+export function blogTitle(lang: Lang, kind: 'hub' | 'category' | 'article', text = ''): string {
+  if (kind === 'article') return fitTitle(text, name)
+  if (kind === 'category') return `${text} | ${lang === 'es' ? `Blog de ${name}` : `${name} Blog`}`
+  return routeOf('blog', lang).title
+}
+
+/** Descripción del hub del blog. */
+export const blogHubDescription = (lang: Lang) => routeOf('blog', lang).description
 
 /** Dirección del blog (sin clave: la portada) o de una categoría/artículo; undefined si la clave no existe. */
 export function blogHref(lang: Lang, key?: string): string | undefined {

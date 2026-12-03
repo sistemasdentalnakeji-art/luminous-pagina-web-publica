@@ -1,6 +1,7 @@
 // Fluidez (r15-F). 1) Una sola regla de «fuera de pantalla» (r15-F): lo que se anima sin parar con CSS se detiene mientras no se ve y sigue donde iba al volver.
 // Marca con data-off a los elementos de SEL que están fuera de la ventana; el CSS de site.css pausa su animación y la de sus pseudoelementos e hijos.
-const SEL = '.ba,.aura,.bv__sky,.google-brand,.mac-window,.reviews-rows,.hx-pill,.sc__badge,.sc__tab'
+// r30: .review-card (la luz del contorno): solo corre en las tarjetas que se ven; con las ~64 copias del carrusel, cada una como capa propia, rehacer las capas en cada paso del desplazamiento costaba más que todo lo demás.
+const SEL = '.ba,.aura,.bv__sky,.google-brand,.mac-window,.reviews-rows,.review-card,.hx-pill,.sc__badge,.sc__tab'
 
 export function pauseOffscreen() {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)), { rootMargin: '60px' })

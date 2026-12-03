@@ -2,8 +2,10 @@
 
 /* ---------- "Google" animado ---------- */
 .google-brand{display:inline-flex;align-items:baseline;gap:1px;font-family:var(--font-sans);font-size:clamp(3.5rem,1.5rem + 9vw,7.5rem);font-weight:700;line-height:1;letter-spacing:-.02em}
-.google-brand__letter{color:var(--gc);opacity:0;animation:google-bounce 1.6s cubic-bezier(.22,1,.36,1) both,google-hop 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*.13s + .2s),calc(var(--i)*.09s + 3.2s);animation-play-state:paused}
-.google-brand--play .google-brand__letter{animation-play-state:running}
+/* r30: la entrada (rebote) y el salto repetido ya no comparten elemento: dos animaciones de transform en el mismo nodo impedían el compositor (fallo «incompatible animations») y mantenían al hilo principal dibujando 60 cuadros por segundo; ahora la letra rebota y su <span> interior salta. */
+.google-brand__letter{color:var(--gc);opacity:0;animation:google-bounce 1.6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*.13s + .2s);animation-play-state:paused}
+.google-brand__letter>span{display:block;animation:google-hop 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*.09s + 3.2s);animation-play-state:paused}
+.google-brand--play .google-brand__letter,.google-brand--play .google-brand__letter>span{animation-play-state:running}
 @keyframes google-bounce{0%{opacity:0;transform:translateY(-48px) scaleY(.9)}22%{opacity:1;transform:translateY(4px) scaleY(1.04)}34%{transform:translateY(-18px)}48%{transform:translateY(2px)}57%{transform:translateY(-7px)}66%{transform:translateY(0)}71%{transform:translateY(-2.5px)}76%{transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
 @keyframes google-hop{0%,60%,100%{transform:translateY(0)}12%{transform:translateY(-16px)}24%{transform:translateY(0)}34%{transform:translateY(-6px)}44%{transform:translateY(0)}}
 
@@ -30,16 +32,22 @@
 .mac-window__slogan{max-width:20ch;color:#fff;font-family:var(--font-serif);font-size:clamp(1.5rem,1rem + 2vw,2.25rem);font-weight:500;line-height:1.15;letter-spacing:-.02em}
 .mac-window__sub{color:rgba(255,255,255,.7);font-size:15px}
 .mac-window__action{position:relative;margin-top:8px;padding-bottom:6px}
-.mac-window__btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 24px;border-radius:999px;background:var(--color-gold);color:#0b1220;font-weight:600;text-decoration:none;animation:mac-press 11s ease-in-out infinite}
+.mac-window__btn{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:12px 24px;border-radius:999px;background:var(--color-gold);color:#0b1220;font-weight:600;text-decoration:none;animation:mac-press 11s ease-in-out infinite}
 .mac-window__btn:hover,.mac-window__btn:focus-visible{background:#fff}
 .mac-window__cursor{position:absolute;top:55%;left:55%;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:mac-cursor 11s ease-in-out infinite}
 .mac-window__stars{position:relative;display:flex;margin-top:6px}
 .mac-window__stars>.stars{color:rgba(255,255,255,.4)}
-.mac-window__stars-fill{position:absolute;inset:0;animation:mac-fill 11s ease-in-out infinite}
+/* r30: el relleno dorado ya no anima clip-path (repintaba las estrellas cada cuadro): el marco recortado entra de izquierda a derecha y el contenido sale en sentido contrario con la misma curva, así se ve igual que el recorte (transform, compositor). */
+.mac-window__stars-fill{position:absolute;inset:0;overflow:hidden;animation:mac-fill 11s ease-in-out infinite}
+.mac-window__stars-fill>*{animation:mac-fill-in 11s ease-in-out infinite}
 .mac-window__stars-fill .stars{color:var(--color-gold)}
-@keyframes mac-fill{0%,11.5%{clip-path:inset(0 100% 0 0)}19%,100%{clip-path:inset(0)}}
+@keyframes mac-fill{0%,11.5%{transform:translateX(-100%)}19%,100%{transform:none}}
+@keyframes mac-fill-in{0%,11.5%{transform:translateX(100%)}19%,100%{transform:none}}
 @keyframes mac-cursor{0%,2%{opacity:0;transform:translate(110px,90px) scale(1)}5%{opacity:1}11%{opacity:1;transform:translate(0,0) scale(1)}12.5%{transform:translate(0,0) scale(.82)}14.5%{opacity:1;transform:translate(0,0) scale(1)}18%,100%{opacity:0;transform:translate(0,0) scale(1)}}
-@keyframes mac-press{0%,11%{transform:scale(1);box-shadow:0 0 0 0 rgba(224,182,92,0)}12.5%{transform:scale(.95);box-shadow:0 0 0 0 rgba(224,182,92,.6)}19%{transform:scale(1);box-shadow:0 0 0 16px rgba(224,182,92,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(224,182,92,0)}}
+/* r30: el aro dorado que se expande ya no anima box-shadow (repintaba el botón cada cuadro): es una pastilla del mismo color detrás del botón que crece y se desvanece (transform + opacity, compositor). 1.14 x 1.7 = 16 px de aro en un botón de ~230 x 48 px. */
+.mac-window__btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(224,182,92,.6);opacity:0;pointer-events:none;animation:mac-ring 11s ease-in-out infinite}
+@keyframes mac-press{0%,11%{transform:scale(1)}12.5%{transform:scale(.95)}19%,100%{transform:scale(1)}}
+@keyframes mac-ring{0%,11%{opacity:0;transform:none}12.5%{opacity:1;transform:none}19%{opacity:0;transform:scale(1.14,1.7)}100%{opacity:0;transform:none}}
 @keyframes mac-scene{0%,44%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
 @keyframes mac-brand{0%,47%{opacity:0}55%,91%{opacity:1}97%,100%{opacity:0}}
 @media (min-width:960px){
@@ -64,8 +72,10 @@
 
 /* ---------- tarjeta: marco, caja del autor con una luz que recorre su contorno ---------- */
 .review-card{--card-r:22px;position:relative;display:flex;flex-direction:column;gap:18px;width:clamp(320px,84vw,460px);padding:26px 26px 22px;border:1px solid rgba(255,255,255,.16);border-radius:var(--card-r);background:radial-gradient(120% 90% at 100% 0%,rgba(63,127,214,.28),transparent 60%),linear-gradient(165deg,#12254d,#070f1e);box-shadow:0 22px 44px -26px rgba(7,15,30,.8),inset 0 1px 0 rgba(255,255,255,.07);color:#fff}
-.review-card__author::before{content:"";position:absolute;inset:-1px;border-radius:calc(var(--box-r) + 1px);padding:1px;background:linear-gradient(90deg,transparent 0%,transparent 20%,rgba(52,191,204,.3) 35%,var(--color-medic) 48%,#fff 52%,var(--color-medic) 56%,rgba(52,191,204,.3) 70%,transparent 85%,transparent 100%);background-size:300% 100%;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:neon-sweep 10s linear infinite;animation-delay:calc(var(--i,0)*-2.5s)}
-@keyframes neon-sweep{0%{background-position:200% 0}100%{background-position:-100% 0}}
+/* r30: la luz del contorno ya no anima background-position (repintaba la máscara de cada tarjeta en cada cuadro); el anillo es fijo y el degradado, seis veces más ancho que él, se desliza con transform (compositor). Mismo recorrido y mismo ritmo (el degradado se repite cada 3 anchos y tarda 5 s). */
+.review-card__sweep{position:absolute;inset:-1px;overflow:hidden;border-radius:calc(var(--box-r) + 1px);padding:1px;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.review-card__sweep i{position:absolute;top:0;bottom:0;left:-400%;width:600%;background:linear-gradient(90deg,transparent 0%,transparent 20%,rgba(52,191,204,.3) 35%,var(--color-medic) 48%,#fff 52%,var(--color-medic) 56%,rgba(52,191,204,.3) 70%,transparent 85%,transparent 100%) 0 0/50% 100% repeat-x;animation:neon-sweep 5s linear infinite;animation-delay:calc(var(--i,0)*-2.5s)}
+@keyframes neon-sweep{to{transform:translateX(50%)}}
 .review-card__top{display:flex;justify-content:flex-end}
 .review-card__text{display:-webkit-box;flex:1;overflow:hidden;color:rgba(255,255,255,.92);font-size:1.0625rem;font-weight:300;line-height:1.6;line-clamp:5;-webkit-line-clamp:5;-webkit-box-orient:vertical}
 .review-card__author{--box-r:16px;position:relative;display:flex;align-items:center;gap:18px;padding:14px 18px;border:1px solid rgba(255,255,255,.24);border-radius:var(--box-r);background:rgba(255,255,255,.03)}
@@ -87,10 +97,10 @@
   .reviews-rows .review-card__text{font-size:.8125rem;line-height:1.5}
 }
 @media (prefers-reduced-motion:reduce){
-  .google-brand__letter{animation:none;opacity:1}
-  .mac-window__scene,.mac-window__brand,.mac-window__stars-fill,.mac-window__btn{animation:none}
+  .google-brand__letter,.google-brand__letter>span{animation:none;opacity:1}
+  .mac-window__scene,.mac-window__brand,.mac-window__stars-fill,.mac-window__stars-fill>*,.mac-window__btn,.mac-window__btn::after{animation:none}
   .mac-window__brand,.mac-window__cursor{display:none}
-  .review-card__author::before{display:none}
+  .review-card__sweep{display:none}
 }
 
 /* ---------- ubicación: contacto a la izquierda, mapa a la derecha ---------- */
