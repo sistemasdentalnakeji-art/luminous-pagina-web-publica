@@ -1,0 +1,32 @@
+/* Héroe del inicio (components/Hero.tsx): columna izquierda de «Luminous Dental - Smile Makeover.html». Prefijo hx- para no chocar con site.css. */
+.hx{--hx-accent:var(--color-mint);position:relative} /* color de acento de la cursiva y la pastilla */
+.hx-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:clamp(36px,5vw,80px);align-items:center;padding-block:clamp(40px,6vw,84px) clamp(32px,4vw,56px)}
+.hx-copy{position:relative;z-index:2}
+/* el comparador antes/después sale a sangre por el borde derecho de la pantalla (no ocupa columna) */
+.hx-slot{position:absolute;z-index:1;right:max(0px,calc((100% - 1700px)/2));top:max(8px,calc((100% - 540px)/2));width:min(50vw,1000px);height:min(540px,calc(100% - 24px))} /* centrado a lo alto del héroe y más ancho en pantallas grandes, para que los dientes no queden pegados al borde derecho y arriba */
+.hx-pill{display:inline-flex;align-items:center;gap:10px;margin:0;padding:7px 14px 7px 10px;border-radius:999px;background:rgb(10 21 41/.55);border:1px solid rgb(52 191 204/.35);color:var(--hx-accent);font:600 14px/1.4 var(--font-sans);letter-spacing:.02em}
+.hx-pill svg{color:var(--color-medic)}
+.hx-copy h1{font:350 clamp(44px,5.8vw,86px)/1 var(--font-serif);letter-spacing:-.035em;margin:24px 0;color:#fff}
+.hx-ln{display:block}
+.hx-copy h1 em{display:block;font-style:italic;font-weight:300;color:var(--hx-accent);text-shadow:var(--mint-halo)}
+.hx-sub{max-width:34ch;margin:0;font-size:19px;line-height:1.65;color:var(--color-text)}
+.hx-actions{display:flex;flex-direction:column;gap:12px;max-width:390px;margin-top:32px}
+.hx-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:54px;padding:12px 12px 12px 26px;border-radius:999px;border:1px solid transparent;font:600 16px/1.3 var(--font-sans);transition:color .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
+.hx-bub{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;flex:none;transition:transform .35s var(--ease)}
+.hx-btn:hover .hx-bub{transform:translateX(3px)}
+.hx-btn:active{transform:scale(.98)}
+.hx-btn-main{position:relative;isolation:isolate;background:#fff;color:var(--color-ink);box-shadow:0 10px 30px -12px rgb(123 195 235/.6)}
+.hx-btn-main .hx-bub{background:var(--color-ink);color:#fff}
+.hx-btn-main:hover,.hx-btn-main:focus-visible{color:var(--color-night);box-shadow:0 14px 34px -10px rgb(123 195 235/.8)}
+.hx-btn-ghost{border-color:rgb(255 255 255/.28);color:#fff;background:rgb(255 255 255/.04)}
+.hx-btn-ghost .hx-bub{background:rgb(255 255 255/.12)}
+.hx-btn-ghost:hover{border-color:var(--color-medic);background:rgb(52 191 204/.08)}
+/* entrada: solo opacidad y transform, nunca sobre el titular. Con movimiento reducido site.css apaga las animaciones y todo queda visible. */
+@keyframes hx-in{from{opacity:0;transform:translateY(14px)}}
+.hx-copy>:not(h1){animation:hx-in .9s var(--ease) .35s backwards}
+@media (max-width:1000px){.hx-grid{grid-template-columns:1fr;gap:0}.hx-sub{max-width:42ch}
+  /* celular y tableta: titular, luego la imagen a todo el ancho, luego el resto */
+  .hx-grid{display:flex;flex-direction:column;align-items:stretch}.hx-copy{display:contents}.hx-pill{order:1;align-self:flex-start}.hx-copy h1{order:2}
+  .hx-slot{order:3;position:relative;top:auto;right:auto;width:calc(100% + 2*var(--pad));margin-inline:calc(-1*var(--pad));height:330px}
+  .hx-sub{order:4;margin-top:16px}.hx-actions{order:5}}
+@media (max-width:760px){.hx-copy h1{font-size:clamp(44px,12.5vw,58px);margin:18px 0}.hx-sub{font-size:17.5px}.hx-actions{max-width:none}}

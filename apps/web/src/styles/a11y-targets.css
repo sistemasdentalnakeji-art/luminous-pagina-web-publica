@@ -1,5 +1,0 @@
-/* r9b · A3: zona táctil >= 44 px (WCAG 2.5.8 / buena práctica) sin cambiar lo que se ve: el pseudo-elemento solo agranda el área que responde al toque. */
-.crumbs a,.blog-shelf h3 a{position:relative}
-.crumbs a::after,.blog-shelf h3 a::after{content:"";position:absolute}
-.crumbs a::after{inset:0 -7px}
-.blog-shelf h3 a::after{inset:-9px 0}

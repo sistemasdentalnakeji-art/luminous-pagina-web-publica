@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Colores, fuentes y medidas del sitio (diseño B5, "cielo nocturno"). Fuente real de la marca: el DESIGN.md del dueño (Newsreader + Figtree, azul noche, dorado estrella, azul cielo). */
+@theme {
+  --color-night: #0a1529;
+  --color-surface: #0d1c37;
+  --color-surface-deep: #0c1a33;
+  --color-glow: #2f63ad;
+  --color-ink: #2a4269;
+  --color-sky: #7bc3eb;
+  --color-gold: #e0b65c; /* solo piezas físicas: fichas de casino, letrero y moneda del mapa (desde 23-11-2026) */
+  --color-medic: #34bfcc; /* tercer color: azul medicina, familia de la menta; hovers, rayas, íconos y foco. 8.22:1 sobre noche, 7.65 sobre tarjeta */
+  --color-medic-soft: #8fe3e8; /* versión clara para íconos sobre fondos azules (12.43:1 sobre noche, 4.08 sobre --color-glow) */
+  --color-mint: #3fcfae; /* acento de palabras y títulos (C1; 9.33:1 sobre noche, 8.68 sobre tarjeta) */
+  --mint-halo: 0 0 5px rgb(6 14 30/.95),0 0 14px rgb(6 14 30/.9),0 2px 30px rgb(6 14 30/.8); /* halo oscuro tras la menta de los titulares: sube el contraste sobre el resplandor azul del fondo (21-11-2026) */
+  --color-title: #fff;
+  --color-text: #f4f9ff;
+  --color-text2: #f2f8fe;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-line-ui: rgb(255 255 255 / 0.34);
+  --color-field-text: #1d3152;
+  --color-field-border: #8592a7;
+  /* Formulario de cita sobre la noche: tarjeta y campos azul noche translúcidos, borde celeste (≥ 3:1 sobre el fondo). */
+  --color-glass: rgb(13 28 55 / 0.72);
+  --color-input-muted: #a9bdd6;
+  --font-serif: "Newsreader", "Georgia", "Times New Roman", serif;
+  --font-sans: "Figtree", "Arial", "Helvetica", sans-serif;
+}
+
+:root {
+  /* Escala medida contra Dental Nakeji: bajo 1600 px este sitio ya es igual o mayor (cuerpo 17.5 vs 16 px, títulos 56 vs 44); Nakeji crece desde 1600 px (+0.417 px por cada 100 px) y aquí no crecía. Estos tokens crecen igual. */
+  --fs-body: min(22px, calc(17.5px + max(0px, 100vw - 1600px) * 0.0045));
+  --fs-btn: min(20px, calc(16.5px + max(0px, 100vw - 1600px) * 0.0036));
+  --fs-nav: clamp(18px, calc(11px + 0.5vw), 22px); /* menú: 18 px hasta ~1400, 19 en 1600, 20.6 en 1920 (Nakeji: 17 / 18.4) */
+  --hdr-h: 75px; /* alto de la píldora del menú (78 px en celular, ver site.css) */
+  --hbar-h: calc(var(--hdr-h) + 10px); /* + 10 px de aire arriba; alimenta scroll-padding-top y el panel del celular */
+  --pad: clamp(18px, 4.4vw, 64px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);}

@@ -2,8 +2,23 @@ node_modules
 dist
 .env*
 
-# Capturas de revisión (QA), no van al repositorio
-qa-capturas/
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+dist-ssr
+*.local
 
-# Documentos, capturas y reportes: viven en Escritorio\Departamentos\LD\IT\Paginas Web\Docs (docs es un enlace a esa carpeta)
-/docs
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# Notas internas de trabajo: se quedan en el disco, no van al repositorio
+CLAUDE.md
+.claude/
+.impeccable/
