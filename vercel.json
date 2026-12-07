@@ -6,6 +6,10 @@
   "outputDirectory": "apps/web/dist",
   "trailingSlash": false,
   "redirects": [
+    { "source": "/loc-smile-design(/?)", "destination": "/en/services/porcelain-veneers-and-crowns", "permanent": true },
+    { "source": "/loc-veneers(/?)", "destination": "/en/services/porcelain-veneers-and-crowns", "permanent": true },
+    { "source": "/loc-dental-implants(/?)", "destination": "/en/services/dental-implants", "permanent": true },
+    { "source": "/loc-(.*)", "destination": "/en", "permanent": true },
     { "source": "/", "destination": "/en", "permanent": true },
     { "source": "/en/insurance-financing", "destination": "/en/benefits", "permanent": true },
     { "source": "/es/seguros-y-financiamiento", "destination": "/es/beneficios", "permanent": true },
@@ -151,7 +155,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://www.googletagmanager.com https://www.google.com https://www.google.com.mx https://googleads.g.doubleclick.net https://*.g.doubleclick.net; font-src 'self'; connect-src 'self' https://www.google.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.googleadservices.com; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },

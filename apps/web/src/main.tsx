@@ -20,7 +20,9 @@ import '@/styles/home-lines.css' // r6-r7: lo específico del inicio (solo bajo 
 import '@/styles/a11y-targets.css' // r9b: zonas táctiles >= 44 px
 import App from '@/app/App'
 import { pauseOffscreen, warmMenuIcon } from '@/lib/perf'
+import { initAds } from '@/lib/ads'
 
+initAds() // Google Ads: etiqueta y conversiones (lib/ads.ts)
 warmMenuIcon()
 pauseOffscreen() // r15-F: lo que se anima sin parar se pausa fuera de pantalla
 
