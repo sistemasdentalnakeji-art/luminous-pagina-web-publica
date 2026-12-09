@@ -5,6 +5,9 @@ import { lazy, Suspense } from 'react'
 import { Icon } from '@/components/Icon'
 import { blogHref, hrefOf } from '@/config/routes'
 import { ServiceBeforeAfter } from '@/components/ServiceBeforeAfter'
+import { BookVisit } from '@/components/BookVisit'
+import { Reviews } from '@/components/Reviews'
+import { ServiceDoctor, ServiceFaq, ServiceSteps, ServiceTrust } from '@/components/ServiceExtras'
 import { beforeAfter } from '@/content/beforeAfter'
 import { clinic } from '@/content/clinic'
 import { servicePhotos } from '@/content/servicePhotos'
@@ -54,6 +57,7 @@ export default function Service({ page }: { page: ServicePage }) {
           <a className="btn btn-ghost" href={clinic.phone.href}>{T.call}</a>
         </div>
       </section>
+      <ServiceTrust />
       {(hasText || page.figure) && (
         <section className="sec wrap" aria-labelledby={page.about ? 'service-about-h' : undefined} aria-label={page.about ? undefined : T.aboutEyebrow}>
           <div className={`service-about ln-frame${hasText && page.figure ? '' : ' service-about--solo'}`}>
@@ -77,7 +81,12 @@ export default function Service({ page }: { page: ServicePage }) {
           </div>
         </section>
       )}
+      <ServiceSteps id={page.id} />
       {beforeAfter[page.id] && <ServiceBeforeAfter id="service-ba" cases={beforeAfter[page.id]} />}
+      <Reviews />
+      <ServiceFaq id={page.id} />
+      <ServiceDoctor />
+      <BookVisit />
     </div>
   )
 }
