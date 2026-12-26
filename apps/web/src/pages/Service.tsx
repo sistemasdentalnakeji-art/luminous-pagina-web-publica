@@ -97,11 +97,12 @@ export default function Service({ page }: { page: ServicePage }) {
       <ServiceSteps id={page.id} />
       <ServiceCompare id={page.id} />
       {beforeAfter[page.id] && <ServiceBeforeAfter id="service-ba" cases={beforeAfter[page.id]} />}
+      {hero && <ServiceDoctor />}
       <ServiceCost id={page.id} />
       {hero && <ServiceInsurers />}
       <Reviews />
       <ServiceFaq id={page.id} />
-      <ServiceDoctor />
+      {!hero && <ServiceDoctor />}
       <ServiceRelated id={page.id} />
       {hero ? <ServiceVisit /> : <BookVisit />}
     </div>

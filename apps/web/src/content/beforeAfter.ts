@@ -7,7 +7,7 @@ export interface Crop { src: string; width: number; height: number; x: number; y
 export interface BeforeAfterCase { before: Crop; after: Crop; alt: L10n<string> }
 
 const crop = (src: string, width: number, height: number, x: number, y: number, w: number, h: number): Crop => ({ src: `/images/antes-despues/${src}`, width, height, x, y, w, h })
-const nakeji = (es: string, en: string): L10n<string> => ({ es: `Caso de Dental Nakeji, clínica hermana: ${es}`, en: `Dental Nakeji patient (our sister clinic): ${en}` })
+const nakeji = (es: string, en: string): L10n<string> => ({ es: `Paciente de nuestra clínica hermana: ${es}`, en: `Patient of our sister clinic: ${en}` })
 
 const veneers: BeforeAfterCase = {
   before: crop('carillas.webp', 1350, 1688, 70, 206, 1160, 516),
@@ -41,6 +41,6 @@ export const beforeAfter: Record<string, BeforeAfterCase[]> = {
 }
 
 export const beforeAfterText: L10n<{ eyebrow: string; title: string; before: string; after: string; slider: string; note: string }> = {
-  en: { eyebrow: 'Real results', title: 'See the difference', before: 'Before', after: 'After', slider: 'Slide to compare before and after', note: 'Case from Dental Nakeji, our sister clinic. Results vary.' },
-  es: { eyebrow: 'Resultados reales', title: 'Mira la diferencia', before: 'Antes', after: 'Después', slider: 'Desliza para comparar antes y después', note: 'Caso de Dental Nakeji, nuestra clínica hermana. Los resultados varían.' },
+  en: { eyebrow: 'Real results', title: 'See the difference', before: 'Before', after: 'After', slider: 'Slide to compare before and after', note: 'Patients of our sister clinic. Results vary.' },
+  es: { eyebrow: 'Resultados reales', title: 'Mira la diferencia', before: 'Antes', after: 'Después', slider: 'Desliza para comparar antes y después', note: 'Pacientes de nuestra clínica hermana. Los resultados varían.' },
 }
