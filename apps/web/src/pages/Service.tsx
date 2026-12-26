@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon'
 import { blogHref, hrefOf } from '@/config/routes'
 import { ServiceBeforeAfter } from '@/components/ServiceBeforeAfter'
 import { BookVisit } from '@/components/BookVisit'
+import { ServiceCompare, ServiceCost, ServiceFit, ServiceVisit } from '@/components/ServiceDetails'
 import { LeadForm } from '@/components/LeadForm'
 import { Reviews } from '@/components/Reviews'
 import { ServiceDoctor, ServiceFaq, ServiceSteps, ServiceTrust } from '@/components/ServiceExtras'
@@ -35,7 +36,7 @@ export default function Service({ page }: { page: ServicePage }) {
   const sub = hero?.sub ?? page.subtitle
   const src = (dir: string) => `${import.meta.env.BASE_URL}images/servicios/${dir}${photo?.file}.webp`
   return (
-    <div className="lines svx">
+    <div className={hero ? 'lines svx svx--ads' : 'lines svx'}>
       <section className={`service-hero wrap${photo ? ' service-hero--photo' : ''}${lead ? ' service-hero--lead' : ''}`} aria-labelledby="service-h">
         {photo && (
           <div className="service-hero__bg">
@@ -92,12 +93,15 @@ export default function Service({ page }: { page: ServicePage }) {
           </div>
         </section>
       )}
+      <ServiceFit id={page.id} />
       <ServiceSteps id={page.id} />
+      <ServiceCompare id={page.id} />
       {beforeAfter[page.id] && <ServiceBeforeAfter id="service-ba" cases={beforeAfter[page.id]} />}
+      <ServiceCost id={page.id} />
       <Reviews />
       <ServiceFaq id={page.id} />
       <ServiceDoctor />
-      <BookVisit />
+      {hero ? <ServiceVisit /> : <BookVisit />}
     </div>
   )
 }

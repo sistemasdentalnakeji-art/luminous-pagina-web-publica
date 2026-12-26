@@ -2,6 +2,7 @@
 // franja de confianza (financiamiento, seguro, emergencias, dirección), «cómo es el proceso» en 4 pasos, preguntas frecuentes y el doctor.
 // Los pasos y preguntas salen de content/serviceExtras.ts; un servicio sin entrada ahí solo muestra la franja y el doctor.
 import { Icon } from '@/components/Icon'
+import { ServiceFaqHelp } from '@/components/ServiceDetails'
 import { hrefOf } from '@/config/routes'
 import { clinic } from '@/content/clinic'
 import { serviceExtras, serviceExtrasText } from '@/content/serviceExtras'
@@ -50,10 +51,13 @@ export function ServiceFaq({ id }: { id: string }) {
   if (!x) return null
   return (
     <section className="sec wrap svc-faq" aria-labelledby="svc-faq-h">
-      <h2 className="h2" id="svc-faq-h">{x.faqTitle}</h2>
+      <div className="svc-faq__side">
+        <h2 className="h2" id="svc-faq-h">{x.faqTitle.split(/(All-on-\d)/).map((w, i) => (i % 2 ? <span className="nw" key={i}>{w}</span> : w))}</h2>
+        <ServiceFaqHelp />
+      </div>
       <div>
         {x.faq.map((f, i) => (
-          <details key={i} className="ln-frame">
+          <details key={i} className="ln-frame" open={i === 0}>
             <summary><span>{f.q}</span><Icon name="chevronDown" size={20} /></summary>
             <p>{f.a}</p>
           </details>
