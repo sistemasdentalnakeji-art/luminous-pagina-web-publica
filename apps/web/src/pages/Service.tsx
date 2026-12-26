@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon'
 import { blogHref, hrefOf } from '@/config/routes'
 import { ServiceBeforeAfter } from '@/components/ServiceBeforeAfter'
 import { BookVisit } from '@/components/BookVisit'
-import { ServiceCompare, ServiceCost, ServiceFit, ServiceVisit } from '@/components/ServiceDetails'
+import { ServiceCompare, ServiceCost, ServiceFit, ServiceInsurers, ServiceRelated, ServiceVisit } from '@/components/ServiceDetails'
 import { LeadForm } from '@/components/LeadForm'
 import { Reviews } from '@/components/Reviews'
 import { ServiceDoctor, ServiceFaq, ServiceSteps, ServiceTrust } from '@/components/ServiceExtras'
@@ -98,9 +98,11 @@ export default function Service({ page }: { page: ServicePage }) {
       <ServiceCompare id={page.id} />
       {beforeAfter[page.id] && <ServiceBeforeAfter id="service-ba" cases={beforeAfter[page.id]} />}
       <ServiceCost id={page.id} />
+      {hero && <ServiceInsurers />}
       <Reviews />
       <ServiceFaq id={page.id} />
       <ServiceDoctor />
+      <ServiceRelated id={page.id} />
       {hero ? <ServiceVisit /> : <BookVisit />}
     </div>
   )

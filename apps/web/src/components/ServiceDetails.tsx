@@ -3,7 +3,10 @@ import { Icon } from '@/components/Icon'
 import { hrefOf } from '@/config/routes'
 import { clinic, clinicText } from '@/content/clinic'
 import { financers } from '@/content/financing'
+import { insurers } from '@/content/insurers'
 import { serviceDetails, serviceDetailsText } from '@/content/serviceDetails'
+import { servicePhotos } from '@/content/servicePhotos'
+import { servicesOf } from '@/content/services'
 import { ui } from '@/content/ui'
 import { useLang } from '@/lib/lang'
 import { Link } from '@/lib/router'
@@ -70,10 +73,6 @@ export function ServiceCost({ id }: { id: string }) {
           <p>{t.payText}</p>
           <ul>{financers.map((f) => <li key={f.slug}><Link href={hrefOf(`financing:${f.slug}`, lang)}><img src={`${base}benefits/${f.logo}`} width={f.w} height={f.h} alt={f.name} loading="lazy" decoding="async" /></Link></li>)}</ul>
           <Link className="svd-link" href={hrefOf('financing', lang)}>{t.payCta}</Link>
-          <hr />
-          <h3>{t.insTitle}</h3>
-          <p>{t.insText}</p>
-          <Link className="svd-link" href={hrefOf('insurance', lang)}>{t.insCta}</Link>
         </div>
       </div>
     </section>
@@ -122,6 +121,57 @@ export function ServiceVisit() {
         </div>
         <img src={`${base}images/blog/reception-1280.webp`} srcSet={`${base}images/blog/reception-640.webp 640w, ${base}images/blog/reception-1280.webp 1280w`} sizes="(max-width: 900px) 100vw, 560px" width={1280} height={1162} alt={t.visitAlt} loading="lazy" decoding="async" />
       </div>
+    </section>
+  )
+}
+
+const logos = ['Aetna', 'Cigna', 'Delta Dental', 'Guardian', 'Humana', 'MetLife', 'Principal', 'UnitedHealthcare'] // los más conocidos de content/insurers.ts
+
+/** Logos de seguros: la misma lista que ya se muestra en Inicio y /insurance (la clínica aún debe confirmarla; no decimos «aceptamos»). */
+export function ServiceInsurers() {
+  const lang = useLang()
+  const t = serviceDetailsText[lang]
+  return (
+    <section className="sec wrap" aria-labelledby="svd-ins-h">
+      <div className="svd-ins">
+        <div>
+          <h2 className="h2" id="svd-ins-h">{t.insTitle}</h2>
+          <p className="svd-lead">{t.insText}</p>
+          <Link className="btn btn-ghost" href={hrefOf('insurance', lang)}>{t.insCta}</Link>
+        </div>
+        <ul>{insurers.filter(([n]) => logos.includes(n)).map(([n, f, w, h]) => <li key={n}><img src={`${base}insurers/${f}.webp`} width={w} height={h} alt={n} loading="lazy" decoding="async" /></li>)}</ul>
+      </div>
+    </section>
+  )
+}
+
+const related: Record<string, string[]> = {
+  'all-on-4-implants': ['dental-implants', 'all-on-6-implants', 'dentures-and-bridges'],
+  'dental-implants': ['all-on-4-implants', 'dentures-and-bridges', 'porcelain-veneers-and-crowns'],
+  'porcelain-veneers-and-crowns': ['cosmetic-bonding', 'teeth-whitening', 'invisalign-and-braces'],
+}
+
+export function ServiceRelated({ id }: { id: string }) {
+  const lang = useLang()
+  const t = serviceDetailsText[lang]
+  const all = servicesOf(lang)
+  const items = (related[id] ?? []).flatMap((r) => all.filter((s) => s.id === r))
+  if (!items.length) return null
+  return (
+    <section className="sec wrap" aria-labelledby="svd-rel-h">
+      <h2 className="h2" id="svd-rel-h">{t.relTitle}</h2>
+      <ul className="svd-rel">
+        {items.map((s) => (
+          <li key={s.id}>
+            <Link href={hrefOf(`service:${s.id}`, lang)}>
+              <img src={`${base}images/servicios/640/${servicePhotos[s.id]?.file}.webp`} width={640} height={360} alt="" loading="lazy" decoding="async" />
+              <h3>{s.name}</h3>
+              <p>{s.subtitle}</p>
+              <span className="svd-link">{t.relCta}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

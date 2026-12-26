@@ -31,7 +31,6 @@
 .svd-pay li a{display:flex;align-items:center;justify-content:center;height:68px;border:1px solid #d3deea;border-radius:14px;padding:10px 16px}
 .svd-pay li a:hover{border-color:#17609b}
 .svd-pay li img{max-width:100%;width:auto;height:auto;max-height:32px;object-fit:contain}
-.svd-pay hr{border:0;border-top:1px solid #dde6f0;margin:14px 0 18px}
 .svd-pay .svd-link{color:#17609b}
 .svd-visit .svd-link,.svd-help .svd-link{color:var(--color-medic-soft)}
 .svx--ads .svc-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 clamp(24px,4vw,60px);align-items:start}
@@ -61,3 +60,37 @@
 .svd-cmp tbody td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;padding:9px 10px;border:0;border-radius:10px;font-size:16px}
 .svd-cmp tbody td:before{content:attr(data-col);font-weight:600;color:#3a4c69}
 }
+
+/* ── Paneles (solo páginas de Google Ads): el resto del sitio sigue con el estilo de líneas que pidió la dueña (r7) ── */
+.svx--ads{--panel:linear-gradient(145deg,#1b3563,#12264a 55%,#0f2040);--panel-b:rgb(123 195 235/.26)}
+.lines.svx--ads .ln-frame,.svx--ads .svd-fit,.svx--ads .svd-visit,.svx--ads .svd-ins{background:var(--panel);border:1px solid var(--panel-b);border-radius:24px;animation:none;text-shadow:none}
+.svx--ads .svd-fit,.svx--ads .svd-visit,.svx--ads .svd-ins,.svx--ads .svc-doc{padding:clamp(20px,2.6vw,40px)}
+.svx--ads .service-about{padding:clamp(22px,3vw,48px)}
+.svx--ads .svc-trust ul{border:0;gap:14px}
+.svx--ads .svc-trust li,.svx--ads .svc-trust li+li,.svx--ads .svc-trust li:nth-child(n+3){background:var(--panel);border:1px solid var(--panel-b);border-radius:16px;font-size:16.5px;font-weight:600}
+.svx--ads .svc-trust li svg{width:26px;height:26px;color:var(--color-mint)}
+.svx--ads .svc-steps li{padding:24px 22px 26px}
+.svx--ads .svc-steps ol{gap:16px}
+.svx--ads .svc-steps__n{text-shadow:none}
+.svx--ads .svc-faq>div:not(.svc-faq__side){gap:12px}
+.svx--ads .svc-faq details{padding:0 clamp(16px,1.8vw,26px)}
+.svx--ads .svc-faq details.ln-frame{border-radius:16px}
+.svx--ads .svc-doc img{border-radius:16px}
+.svd-cost dl{gap:14px}
+.svd-cost dl>div{background:var(--panel);border:1px solid var(--panel-b);border-radius:16px;padding:16px 18px 18px}
+.svd-cost{align-items:stretch}
+.svd-pay ul{gap:12px}.svd-pay li a{height:84px}.svd-pay li img{max-height:38px}
+.svd-ins{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3.4vw,54px);align-items:center}
+.svd-ins .btn{margin-top:22px}
+.svd-ins ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.svd-ins li{background:#fff;border-radius:14px;height:84px;display:flex;align-items:center;justify-content:center;padding:12px 16px}
+.svd-ins li img{max-width:100%;width:auto;height:auto;max-height:40px;object-fit:contain}
+.svd-rel{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svd-rel a{display:block;height:100%;background:var(--panel);border:1px solid var(--panel-b);border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;padding-bottom:16px;text-shadow:none}
+.svd-rel a:hover,.svd-rel a:focus-visible{border-color:var(--color-sky)}
+.svd-rel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.svd-rel h3{margin:18px 22px 6px;font:600 21px/1.3 var(--font-sans);color:var(--color-title)}
+.svd-rel p{margin:0 22px 8px;font-size:16.5px;line-height:1.5;color:var(--color-text2)}
+.svd-rel .svd-link{margin-inline:22px;color:var(--color-medic-soft)}
+@media (max-width:900px){.svd-ins{grid-template-columns:1fr}.svd-rel{grid-template-columns:1fr}}
+@media (max-width:700px){.svd-ins ul{grid-template-columns:1fr 1fr}.svx--ads .svc-trust ul{gap:10px}}

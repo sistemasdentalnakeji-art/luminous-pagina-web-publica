@@ -156,6 +156,7 @@ export const serviceDetailsText = {
     costPill: 'Cost and payment', costTitle: 'What your price depends on', costLead: 'We do not guess a price before seeing your mouth. After your exam you get a written plan with the cost.',
     payTitle: 'Pay over time', payText: 'Ask us about these financing companies. Each one sets its own approval and terms.', insTitle: 'Have dental insurance?', insText: 'Tell us your plan and we help you check your coverage.', insCta: 'See insurance plans', payCta: 'See financing options',
     faqHelpT: 'Have another question?', faqHelp: 'Call us and we will go over it with you.',
+    relTitle: 'Other treatments to look at', relCta: 'See treatment',
     visitPill: 'Visit us', visitTitle: 'Book your visit', visitText: 'Pick your service and a time that works for you, or give us a call.', visitCta: 'Book online', hours: 'Hours', address: 'Address', directions: 'Get directions', visitAlt: 'Front desk at Luminous Dental in Las Vegas', newTab: '(opens in a new tab)',
   },
   es: {
@@ -164,6 +165,7 @@ export const serviceDetailsText = {
     costPill: 'Costo y pago', costTitle: 'De qué depende tu precio', costLead: 'No adivinamos un precio sin ver tu boca. Después del examen recibes un plan por escrito con el costo.',
     payTitle: 'Paga a plazos', payText: 'Pregúntanos por estas empresas de financiamiento. Cada una define su aprobación y condiciones.', insTitle: '¿Tienes seguro dental?', insText: 'Dinos cuál es tu plan y te ayudamos a revisar tu cobertura.', insCta: 'Ver planes de seguro', payCta: 'Ver financiamiento',
     faqHelpT: '¿Tienes otra pregunta?', faqHelp: 'Llámanos y la revisamos contigo.',
+    relTitle: 'Otros tratamientos que puedes ver', relCta: 'Ver tratamiento',
     visitPill: 'Visítanos', visitTitle: 'Agenda tu visita', visitText: 'Elige tu servicio y la hora que te quede bien, o llámanos.', visitCta: 'Agendar en línea', hours: 'Horario', address: 'Dirección', directions: 'Cómo llegar', visitAlt: 'Recepción de Luminous Dental en Las Vegas', newTab: '(se abre en una pestaña nueva)',
   },
 } as const
