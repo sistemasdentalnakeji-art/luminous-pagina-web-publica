@@ -62,9 +62,9 @@ export default function Service({ page }: { page: ServicePage }) {
             </ul>
           )}
           <div className={lead ? 'hero-cta hero-cta--lead' : 'hero-cta'}>
-            {lead ? <a className="btn hero-cta__lead" href="#callback">{leadFormText[lang].cta}</a> : <Link className="btn" href={clinic.bookingUrl}>{T.book}</Link>}
+            {lead && <a className="btn hero-cta__lead" href="#callback">{leadFormText[lang].cta}</a>}
+            <Link className={lead ? 'btn btn-ghost' : 'btn'} href={clinic.bookingUrl}>{T.book}</Link>
             <a className="btn btn-ghost" href={clinic.phone.href}>{hero ? <>{ui[lang].call}<span className="nw">{'\u00a0' + clinic.phone.label}</span></> : T.call}</a>
-            {hero && leadForm.smsEnabled && <a className="btn btn-ghost" href={clinic.phone.href.replace('tel:', 'sms:')}>{ui[lang].text}</a>}
           </div>
         </div>
         {lead && <LeadForm key={page.id} service={page.id} />}

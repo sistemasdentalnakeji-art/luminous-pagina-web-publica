@@ -1,5 +1,5 @@
 // Antes/después por servicio (páginas /services/<id>). Fotos copiadas de Dental Nakeji, clínica hermana (misma dueña); la dueña ordenó usarlas el 26-11-2026.
-// Cada lado es un recorte (x, y, w, h en px de la foto original); antes y después comparten w/h. Fotos en public/images/antes-despues/.
+// Cada lado es un recorte (x, y, w, h en px de la foto original); antes y después comparten la proporción w/h (26-12: los dos lados centrados en la línea media de los dientes y todas las cajas de carillas y coronas en 2.25:1). Fotos en public/images/antes-despues/.
 // Casos: carillas, coronas, blanqueamiento, ortodoncia e implantes. Sin All-on-4/6 ni limpieza.
 import type { L10n } from '@/lib/lang'
 
@@ -10,13 +10,13 @@ const crop = (src: string, width: number, height: number, x: number, y: number, 
 const nakeji = (es: string, en: string): L10n<string> => ({ es: `Caso de Dental Nakeji, clínica hermana: ${es}`, en: `Dental Nakeji patient (our sister clinic): ${en}` })
 
 const veneers: BeforeAfterCase = {
-  before: crop('carillas.webp', 1350, 1688, 0, 40, 1350, 700),
-  after: crop('carillas.webp', 1350, 1688, 0, 960, 1350, 700),
+  before: crop('carillas.webp', 1350, 1688, 70, 206, 1160, 516),
+  after: crop('carillas.webp', 1350, 1688, 104, 992, 1160, 516),
   alt: nakeji('sonrisa antes y después de sus carillas', 'smile before and after veneers'),
 }
 const crowns: BeforeAfterCase = {
-  before: crop('coronas.webp', 1080, 1080, 0, 78, 1080, 420),
-  after: crop('coronas.webp', 1080, 1080, 0, 580, 1080, 420),
+  before: crop('coronas.webp', 1080, 1080, 102, 83, 922, 410),
+  after: crop('coronas.webp', 1080, 1080, 72, 619, 1008, 448),
   alt: nakeji('coronas anteriores antes y coronas de zirconia después', 'old crowns before and zirconia crowns after'),
 }
 

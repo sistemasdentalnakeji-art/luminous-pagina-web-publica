@@ -96,3 +96,8 @@
 .svd-rel .svd-link{margin-inline:22px;color:var(--color-medic-soft)}
 @media (max-width:900px){.svd-ins{grid-template-columns:1fr}.svd-rel{grid-template-columns:1fr}}
 @media (max-width:700px){.svd-ins ul{grid-template-columns:1fr 1fr}.svx--ads .svc-trust ul{gap:10px}}
+
+/* un solo caso antes/después: texto a la izquierda y foto a la derecha, sin media pantalla vacía */
+@media (min-width:901px){.svx--ads .sba-sec:has(.sba-grid:not(.sba-grid--two)){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(24px,4vw,60px)}
+.svx--ads .sba-sec:has(.sba-grid:not(.sba-grid--two))>*{grid-column:1}.svx--ads .sba-sec>.sba-grid:not(.sba-grid--two){grid-column:2;grid-row:1/-1;max-width:none;margin-top:0;align-self:center}
+.svx--ads .sba-sec:has(.sba-grid:not(.sba-grid--two))>.pill{align-self:end}}
