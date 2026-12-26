@@ -30,7 +30,9 @@
 @media (max-width:767px){.hero-cta--lead{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hero-cta--lead .hero-cta__lead{grid-column:1/-1}.hero-cta--lead .btn{width:100%;padding-inline:10px}.hero-cta--lead .btn-ghost .nw{display:none}}
 @media (max-width:480px){.service-hero--photo.service-hero--lead{--ph-pad:16px}.lead{padding:20px 16px}}
 
-.lead__fields{display:grid;gap:12px}.lead__fields[hidden]{display:none}
-.lead__sms{display:grid;gap:12px}
-.lead__sms blockquote{margin:0;padding:14px 16px;background:#eef5fb;border-radius:12px;font:500 16px/1.5 var(--font-sans);color:#0d1c37}
-.lead__edit{border:0;background:none;padding:10px;font:600 16px var(--font-sans);color:#17609b;text-decoration:underline;cursor:pointer}
+.lead fieldset{grid-template-columns:repeat(3,1fr)}
+.lead fieldset label{padding:0 10px;font-size:15.5px}
+.lead__small a{color:#17609b;text-decoration:underline}
+.lead__book{padding:4px 0}
+@media (min-width:961px){.lead__or{display:none}} /* SMS: solo donde hay app de mensajes */
+@media (max-width:360px){.lead fieldset{grid-template-columns:1fr}}

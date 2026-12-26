@@ -52,7 +52,7 @@ const privacyEn: LegalDoc = {
       id: 'collect',
       title: 'What we collect',
       blocks: [
-        'We collect the information you choose to give us when you book an appointment online, call or text us, email us, or visit our office:',
+        'We collect the information you choose to give us when you book an appointment online, send a request form on this website, call or text us, email us, or visit our office:',
         { ul: [
           'Contact details: name, phone number, email address.',
           'Appointment details: the treatment you are interested in and the day and time you prefer.',
@@ -275,7 +275,7 @@ const privacyEs: LegalDoc = {
       id: 'collect',
       title: 'Qué información recopilamos',
       blocks: [
-        'Recopilamos la información que decides compartir con nosotros cuando reservas una cita en línea, nos llamas o escribes por mensaje de texto, nos envías un correo o visitas el consultorio:',
+        'Recopilamos la información que decides compartir con nosotros cuando reservas una cita en línea, envías una solicitud por el formulario de este sitio, nos llamas o escribes por mensaje de texto, nos envías un correo o visitas el consultorio:',
         { ul: [
           'Datos de contacto: nombre, número de teléfono y correo electrónico.',
           'Datos de la cita: el tratamiento que te interesa y el día y la hora que prefieres.',

@@ -1,39 +1,42 @@
 // Formulario corto de las páginas de Google Ads (26-12-2026). Textos NUEVOS, POR APROBAR.
-// mode 'sms': no hay servidor ni datos guardados; arma un mensaje y abre la app de mensajes del visitante. FALTA confirmar que (702) 805-8688 recibe y contesta SMS.
-// mode 'api': manda a `endpoint`. Solo cuando la clínica elija un servicio con BAA (nombre + teléfono + tratamiento pueden ser datos de paciente: HIPAA) y diga quién recibe.
+// Envío principal: FormSubmit (servicio externo, elegido por el equipo) → correo de la clínica. Hay que activarlo una vez desde ese correo.
+// FormSubmit no firma BAA: por eso se pide lo mínimo y no hay campo libre. Si la clínica quiere un servicio con BAA, se cambia `endpoint` aquí y en la CSP de vercel.json.
+// Al activarse, FormSubmit manda un alias: conviene poner ese alias en vez del correo para que no quede a la vista.
+// Alternativa: enlace que arma un SMS a (702) 805-8688 (no pasa por ningún servidor).
 import { clinic } from '@/content/clinic'
 
+export type Reply = 'call' | 'text' | 'email'
+
 export const leadForm = {
-  enabled: import.meta.env.VITE_LEAD_PREVIEW === '1',
-  mode: 'sms' as 'sms' | 'api',
-  endpoint: '/api/lead',
+  enabled: true,
+  endpoint: 'https://formsubmit.co/ajax/contact.luminousdent@gmail.com',
 }
 
 export const leadFormText = {
   en: {
-    cta: 'Request a callback', title: 'Request a callback', lead: 'Tell us what you need and we will get back to you.',
-    name: 'Your name', phone: 'Phone number', service: 'What are you interested in?', unsure: 'Not sure yet', time: 'Best time to reach you',
-    times: ['Any time', 'Morning', 'Afternoon', 'Evening'],
-    sendSms: 'Send by text message', sendApi: 'Request my callback', sending: 'Sending…',
-    noteSms: 'Your messages app opens with the text ready. Nothing is saved on this website. Please leave out medical details.',
-    noteApi: 'By sending this, you agree that Luminous Dental may contact you about your request. Please leave out medical details.',
-    badName: 'Please enter your name.', badPhone: 'Please enter a 10-digit phone number.', error: 'We could not send your request. Please call us at',
-    okTitle: 'Thank you', ok: 'We received your request and will contact you.',
-    smsTitle: 'Your message is ready', smsLead: 'If your messages app did not open, text this to', copy: 'Copy message', copied: 'Copied', back: 'Edit',
+    cta: 'Request a callback', title: 'Request a callback', lead: 'Leave your contact and we will get back to you.',
+    name: 'Your name', service: 'What are you interested in?', unsure: 'Not sure yet',
+    reply: 'How should we contact you?', replies: { call: 'Call', text: 'Text', email: 'Email' } as Record<Reply, string>,
+    phone: 'Phone number', email: 'Email address',
+    send: 'Send my request', sending: 'Sending…', or: 'Or send it by text message',
+    note: 'By sending this, you agree that Luminous Dental may contact you about your request. Please leave out medical details.', privacy: 'Privacy Policy',
+    badName: 'Please enter your name.', badPhone: 'Please enter a 10-digit phone number.', badEmail: 'Please enter a valid email address.',
+    error: 'We could not send your request. Please call us at',
+    okTitle: 'Request sent', ok: 'Thank you. We will contact you during office hours.',
     book: 'Rather pick a time yourself? Book online', newTab: '(opens in a new tab)',
-    msg: (n: string, s: string, t: string) => `Hi ${clinic.name}, I'm ${n}. I'm interested in: ${s}. Please call or text me back. Best time: ${t}.`,
+    msg: (n: string, s: string) => `Hi ${clinic.name}, I'm ${n || '…'}. I'm interested in: ${s}. Please contact me.`,
   },
   es: {
-    cta: 'Pide que te llamemos', title: 'Pide que te llamemos', lead: 'Dinos qué necesitas y nos comunicamos contigo.',
-    name: 'Tu nombre', phone: 'Teléfono', service: '¿Qué te interesa?', unsure: 'Aún no sé', time: 'Mejor hora para contactarte',
-    times: ['A cualquier hora', 'Mañana', 'Tarde', 'Noche'],
-    sendSms: 'Enviar por mensaje de texto', sendApi: 'Pedir la llamada', sending: 'Enviando…',
-    noteSms: 'Se abre tu app de mensajes con el texto listo. Este sitio no guarda nada. No escribas datos médicos.',
-    noteApi: 'Al enviar, aceptas que Luminous Dental se comunique contigo por tu solicitud. No escribas datos médicos.',
-    badName: 'Escribe tu nombre.', badPhone: 'Escribe un teléfono de 10 dígitos.', error: 'No pudimos enviar tu solicitud. Llámanos al',
-    okTitle: 'Gracias', ok: 'Recibimos tu solicitud y nos comunicaremos contigo.',
-    smsTitle: 'Tu mensaje está listo', smsLead: 'Si no se abrió tu app de mensajes, manda este texto al', copy: 'Copiar mensaje', copied: 'Copiado', back: 'Editar',
+    cta: 'Pide que te llamemos', title: 'Pide que te llamemos', lead: 'Deja tu contacto y nos comunicamos contigo.',
+    name: 'Tu nombre', service: '¿Qué te interesa?', unsure: 'Aún no sé',
+    reply: '¿Cómo te contactamos?', replies: { call: 'Llamada', text: 'SMS', email: 'Correo' } as Record<Reply, string>,
+    phone: 'Teléfono', email: 'Correo electrónico',
+    send: 'Enviar mi solicitud', sending: 'Enviando…', or: 'O envíala por mensaje de texto',
+    note: 'Al enviar, aceptas que Luminous Dental se comunique contigo por tu solicitud. No escribas datos médicos.', privacy: 'Política de privacidad',
+    badName: 'Escribe tu nombre.', badPhone: 'Escribe un teléfono de 10 dígitos.', badEmail: 'Escribe un correo válido.',
+    error: 'No pudimos enviar tu solicitud. Llámanos al',
+    okTitle: 'Solicitud enviada', ok: 'Gracias. Te contactaremos en horario de oficina.',
     book: '¿Prefieres elegir la hora? Agenda en línea', newTab: '(se abre en una pestaña nueva)',
-    msg: (n: string, s: string, t: string) => `Hola ${clinic.name}, soy ${n}. Me interesa: ${s}. Por favor llámenme o escríbanme. Mejor hora: ${t}.`,
+    msg: (n: string, s: string) => `Hola ${clinic.name}, soy ${n || '…'}. Me interesa: ${s}. Por favor contáctenme.`,
   },
 }
