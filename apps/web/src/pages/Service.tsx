@@ -7,12 +7,11 @@ import { blogHref, hrefOf } from '@/config/routes'
 import { ServiceBeforeAfter } from '@/components/ServiceBeforeAfter'
 import { BookVisit } from '@/components/BookVisit'
 import { ServiceCompare, ServiceCost, ServiceFit, ServiceInsurers, ServiceRelated, ServiceVisit } from '@/components/ServiceDetails'
-import { LeadForm } from '@/components/LeadForm'
+import { BookCard } from '@/components/BookCard'
 import { Reviews } from '@/components/Reviews'
 import { ServiceDoctor, ServiceFaq, ServiceSteps, ServiceTrust } from '@/components/ServiceExtras'
 import { beforeAfter } from '@/content/beforeAfter'
 import { clinic } from '@/content/clinic'
-import { leadForm, leadFormText } from '@/content/leadForm'
 import { serviceHero } from '@/content/serviceHero'
 import { HERO_SIZES, servicePhotos } from '@/content/servicePhotos'
 import { type ServicePage, serviceText } from '@/content/services'
@@ -31,13 +30,12 @@ export default function Service({ page }: { page: ServicePage }) {
   const hasText = Boolean(page.about || blogLink)
   const photo = servicePhotos[page.id]
   const hero = serviceHero[page.id]?.[lang] // páginas de Google Ads: título con la ciudad
-  const lead = Boolean(hero) && leadForm.enabled
   const points = hero?.points ?? page.highlights
   const sub = hero?.sub ?? page.subtitle
   const src = (dir: string) => `${import.meta.env.BASE_URL}images/servicios/${dir}${photo?.file}.webp`
   return (
     <div className={hero ? 'lines svx svx--ads' : 'lines svx'}>
-      <section className={`service-hero wrap${photo ? ' service-hero--photo' : ''}${lead ? ' service-hero--lead' : ''}`} aria-labelledby="service-h">
+      <section className={`service-hero wrap${photo ? ' service-hero--photo' : ''}${hero ? ' service-hero--lead' : ''}`} aria-labelledby="service-h">
         {photo && (
           <div className="service-hero__bg">
             <img
@@ -61,13 +59,12 @@ export default function Service({ page }: { page: ServicePage }) {
               {points.map((h, i) => <li key={i}><Icon name="check" size={18} />{h}</li>)}
             </ul>
           )}
-          <div className={lead ? 'hero-cta hero-cta--lead' : 'hero-cta'}>
-            {lead && <a className="btn hero-cta__lead" href="#callback">{leadFormText[lang].cta}</a>}
-            <Link className={lead ? 'btn btn-ghost' : 'btn'} href={clinic.bookingUrl}>{T.book}</Link>
+          <div className="hero-cta">
+            <Link className="btn" href={clinic.bookingUrl}>{T.book}</Link>
             <a className="btn btn-ghost" href={clinic.phone.href}>{hero ? <>{ui[lang].call}<span className="nw">{'\u00a0' + clinic.phone.label}</span></> : T.call}</a>
           </div>
         </div>
-        {lead && <LeadForm key={page.id} service={page.id} />}
+        {hero && <BookCard />}
       </section>
       <ServiceTrust />
       {(hasText || page.figure) && (
