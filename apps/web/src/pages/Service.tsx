@@ -6,11 +6,14 @@ import { Icon } from '@/components/Icon'
 import { blogHref, hrefOf } from '@/config/routes'
 import { ServiceBeforeAfter } from '@/components/ServiceBeforeAfter'
 import { BookVisit } from '@/components/BookVisit'
+import { LeadForm } from '@/components/LeadForm'
 import { Reviews } from '@/components/Reviews'
 import { ServiceDoctor, ServiceFaq, ServiceSteps, ServiceTrust } from '@/components/ServiceExtras'
 import { beforeAfter } from '@/content/beforeAfter'
 import { clinic } from '@/content/clinic'
-import { servicePhotos } from '@/content/servicePhotos'
+import { leadForm, leadFormText } from '@/content/leadForm'
+import { serviceHero } from '@/content/serviceHero'
+import { HERO_SIZES, servicePhotos } from '@/content/servicePhotos'
 import { type ServicePage, serviceText } from '@/content/services'
 import { ui } from '@/content/ui'
 import { useLang } from '@/lib/lang'
@@ -26,36 +29,44 @@ export default function Service({ page }: { page: ServicePage }) {
   const blogLink = page.blogKey ? blogHref(lang, page.blogKey) : undefined
   const hasText = Boolean(page.about || blogLink)
   const photo = servicePhotos[page.id]
+  const hero = serviceHero[page.id]?.[lang] // páginas de Google Ads: título con la ciudad
+  const lead = Boolean(hero) && leadForm.enabled
+  const points = hero?.points ?? page.highlights
+  const sub = hero?.sub ?? page.subtitle
   const src = (dir: string) => `${import.meta.env.BASE_URL}images/servicios/${dir}${photo?.file}.webp`
   return (
     <div className="lines svx">
-      <section className={`service-hero wrap${photo ? ' service-hero--photo' : ''}`} aria-labelledby="service-h">
+      <section className={`service-hero wrap${photo ? ' service-hero--photo' : ''}${lead ? ' service-hero--lead' : ''}`} aria-labelledby="service-h">
         {photo && (
           <div className="service-hero__bg">
             <img
-              src={src('')} srcSet={`${src('640/')} 640w, ${src('1280/')} 1280w, ${src('')} 2000w`} sizes="(min-width: 1440px) 1440px, 100vw"
+              src={src('')} srcSet={`${src('640/')} 640w, ${src('1280/')} 1280w, ${src('')} 2000w`} sizes={HERO_SIZES}
               width="2000" height="1125" alt={photo.alt[lang]} fetchPriority="high" decoding="async" style={photo.position ? { objectPosition: photo.position } : undefined}
             />
             <div className="service-hero__scrim" aria-hidden="true" />
           </div>
         )}
-        <nav className="crumbs" aria-label={T.crumbs}>
-          <ol>
-            <li><Link href={hrefOf('services', lang)}>{ui[lang].services}</Link></li>
-            <li aria-current="page">{page.name}</li>
-          </ol>
-        </nav>
-        <h1 id="service-h">{page.title}</h1>
-        {page.subtitle ? <p className="service-hero__sub">{page.subtitle}</p> : page.highlights.length === 0 && <p className="service-hero__sub">{T.noText}</p>}
-        {page.highlights.length > 0 && (
-          <ul className="service-hero__list">
-            {page.highlights.map((h, i) => <li key={i}><Icon name="check" size={18} />{h}</li>)}
-          </ul>
-        )}
-        <div className="hero-cta">
-          <Link className="btn" href={clinic.bookingUrl}>{T.book}</Link>
-          <a className="btn btn-ghost" href={clinic.phone.href}>{T.call}</a>
+        <div>
+          <nav className="crumbs" aria-label={T.crumbs}>
+            <ol>
+              <li><Link href={hrefOf('services', lang)}>{ui[lang].services}</Link></li>
+              <li aria-current="page">{page.name}</li>
+            </ol>
+          </nav>
+          <h1 id="service-h">{(hero?.title ?? page.title).split(/(All-on-\d)/).map((x, i) => (i % 2 ? <span className="nw" key={i}>{x}</span> : x))}</h1>
+          {sub ? <p className="service-hero__sub">{sub}</p> : points.length === 0 && <p className="service-hero__sub">{T.noText}</p>}
+          {points.length > 0 && (
+            <ul className="service-hero__list">
+              {points.map((h, i) => <li key={i}><Icon name="check" size={18} />{h}</li>)}
+            </ul>
+          )}
+          <div className={lead ? 'hero-cta hero-cta--lead' : 'hero-cta'}>
+            {lead ? <a className="btn hero-cta__lead" href="#callback">{leadFormText[lang].cta}</a> : <Link className="btn" href={clinic.bookingUrl}>{T.book}</Link>}
+            <a className="btn btn-ghost" href={clinic.phone.href}>{hero ? <>{ui[lang].call}<span className="nw">{'\u00a0' + clinic.phone.label}</span></> : T.call}</a>
+            {hero && leadForm.smsEnabled && <a className="btn btn-ghost" href={clinic.phone.href.replace('tel:', 'sms:')}>{ui[lang].text}</a>}
+          </div>
         </div>
+        {lead && <LeadForm key={page.id} service={page.id} />}
       </section>
       <ServiceTrust />
       {(hasText || page.figure) && (

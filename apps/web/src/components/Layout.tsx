@@ -52,7 +52,7 @@ function ActionBar({ path, appointmentHref }: { path: string; appointmentHref: s
   }, [past, formInView])
   return (
     <div className="actionbar" hidden={hidden}>
-      <a className="btn btn-ghost" href={clinic.phone.href}>{ui[lang].callOrText}</a>
+      <a className="btn btn-ghost" href={clinic.phone.href}>{ui[lang].call}</a>
       <a className="btn" href={appointmentHref} target="_blank" rel="noopener noreferrer">{header.cta.label}<span className="sr-only"> {ui[lang].opensNewTab}</span></a>
     </div>
   )

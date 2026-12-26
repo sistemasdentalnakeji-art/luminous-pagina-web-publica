@@ -24,7 +24,7 @@ function openingHours(rows: { days: string; time: string }[]): string {
 }
 
 interface Item { key: string; name?: string; title?: string; description?: string; excerpt?: string }
-interface Page { path: string; lang: string; title: string; description: string; other: string }
+interface Page { path: string; lang: string; title: string; description: string; other: string; hero?: string }
 
 /** HTML de una ruta: el index.html armado con su propio title, description, canonical, hreflang, Open Graph y <html lang>. Los textos del cuerpo los pone React al cargar (SPA). */
 function pageHtml(tpl: string, p: Page, site: string): string {
@@ -37,7 +37,8 @@ function pageHtml(tpl: string, p: Page, site: string): string {
   set(/<title>[^<]*<\/title>/, `<title>${esc(p.title)}</title>`)
   for (const [attr, key, value] of [['name', 'description', p.description], ['property', 'og:title', p.title], ['property', 'og:description', p.description], ['property', 'og:url', site + p.path], ['name', 'twitter:title', p.title], ['name', 'twitter:description', p.description]])
     set(new RegExp(`(<meta ${attr}="${key}" content=")[^"]*`), `$1${esc(value)}`)
-  set(/<\/head>/, `  ${links}
+  // La foto de portada la pinta React; sin esto el navegador la descubre recién cuando termina el JavaScript.
+  set(/<\/head>/, `  ${links}${p.hero ? `\n    ${p.hero}` : ''}
   </head>`)
   return tpl
 }
@@ -60,6 +61,9 @@ function seoFiles(): Plugin {
         const { ALL_ROUTES, blogHref, blogTitle, counterpart, notFoundTitle } = await vite.ssrLoadModule('/src/config/routes.ts')
         const { clinic, clinicText, services } = await vite.ssrLoadModule('/src/content/clinic.ts')
         hoursLd = openingHours(clinicText.en.hours)
+        const { HERO_SIZES, servicePhotos } = await vite.ssrLoadModule('/src/content/servicePhotos.ts')
+        const img = (dir: string, file: string) => `${BASE}/images/servicios/${dir}${file}.webp`
+        const heroOf = (key: string) => { const f = servicePhotos[key.replace('service:', '')]?.file; return f && key.startsWith('service:') ? `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${img('640/', f)} 640w, ${img('1280/', f)} 1280w, ${img('', f)} 2000w" imagesizes="${HERO_SIZES}" />` : undefined }
         const { home } = await vite.ssrLoadModule('/src/content/home.ts') // la descripción del inicio (el resto está en routes.ts)
         // Páginas del blog (categorías y artículos): mismo título y descripción que pone BlogRoute al navegar.
         const blogPages = (lang: string): Page[] => {
@@ -70,7 +74,7 @@ function seoFiles(): Plugin {
           }
           return [...data.categories.map((x: Item) => one('category', x)), ...data.articles.map((x: Item) => one('article', x))]
         }
-        const routePages: Page[] = ALL_ROUTES.map((r: { path: string; lang: string; title: string; description?: string }) => ({ path: r.path, lang: r.lang, title: r.title, description: r.description ?? home[r.lang].seo.description, other: counterpart(r.path) }))
+        const routePages: Page[] = ALL_ROUTES.map((r: { key: string; path: string; lang: string; title: string; description?: string }) => ({ path: r.path, lang: r.lang, title: r.title, description: r.description ?? home[r.lang].seo.description, other: counterpart(r.path), hero: heroOf(r.key) }))
         const seen = new Set<string>()
         pages = [...routePages, ...blogPages('en'), ...blogPages('es')].filter((p) => p.path && !seen.has(p.path) && seen.add(p.path))
         const empty = pages.filter((p) => !p.title || !p.description)

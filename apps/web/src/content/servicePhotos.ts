@@ -9,6 +9,9 @@ interface ServicePhoto {
   position?: string // object-position
 }
 
+/** En celular la foto va oscurecida detrás del texto: alcanza la copia de 640 px. vite.config.ts la usa también para precargarla (deben coincidir). */
+export const HERO_SIZES = '(max-width: 700px) 210px, (min-width: 1440px) 1440px, 100vw'
+
 export const servicePhotos: Record<string, ServicePhoto> = {
   'dental-cleaning': { file: 'limpieza', alt: { en: 'Dental model, floss and cleaning instruments on a bright exam table next to a dental chair', es: 'Modelo dental, hilo e instrumentos de limpieza sobre una mesa luminosa junto a un sillón dental' }, position: '70% center' },
   'wisdom-tooth-removal': { file: 'extracciones', alt: { en: 'Models of teeth and a wisdom tooth in the jaw, with extraction instruments on an exam table', es: 'Modelos de dientes y de una muela del juicio en la mandíbula, con instrumentos de extracción sobre una mesa' }, position: '75% center' },
