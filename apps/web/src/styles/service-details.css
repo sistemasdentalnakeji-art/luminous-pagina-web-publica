@@ -63,7 +63,9 @@
 
 /* ── Paneles (solo páginas de Google Ads): el resto del sitio sigue con el estilo de líneas que pidió la dueña (r7) ── */
 .svx--ads{--panel:linear-gradient(145deg,#1b3563,#12264a 55%,#0f2040);--panel-b:rgb(123 195 235/.26)}
-.lines.svx--ads .ln-frame,.svx--ads .svd-fit,.svx--ads .svd-visit,.svx--ads .svd-ins{background:var(--panel);border:1px solid var(--panel-b);border-radius:24px;animation:none;text-shadow:none}
+.lines.svx--ads .ln-frame,.svx--ads .svd-fit,.svx--ads .svd-visit,.svx--ads .svd-ins{background:var(--panel);border:1px solid var(--panel-b);border-radius:24px;text-shadow:none}
+/* lines.css anima el tamaño del fondo (ln-draw) con más especificidad: aquí taparía el panel */
+.lines.svx--ads .ln-frame{animation:none!important;background-size:auto!important}
 .svx--ads .svd-fit,.svx--ads .svd-visit,.svx--ads .svd-ins,.svx--ads .svc-doc{padding:clamp(20px,2.6vw,40px)}
 .svx--ads .service-about{padding:clamp(22px,3vw,48px)}
 .svx--ads .svc-trust ul{border:0;gap:14px}
